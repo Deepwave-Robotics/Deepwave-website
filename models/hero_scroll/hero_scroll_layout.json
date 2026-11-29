@@ -89,8 +89,8 @@
       0.0
     ],
     "hand": [
-      -0.06,
-      -0.08,
+      0.05,
+      0.1,
       0.0
     ],
     "arm": [
@@ -99,8 +99,8 @@
       0.0
     ],
     "joint": [
-      -0.06,
-      0.09,
+      -0.09,
+      0.04,
       0.0
     ],
     "close": [
@@ -141,12 +141,12 @@
         "t": 0.16,
         "orbit": [
           16,
-          72,
-          0.72
+          70,
+          1.18
         ],
         "target": [
-          -0.06,
-          -0.08,
+          0.05,
+          0.1,
           0.0
         ]
       },
@@ -154,12 +154,12 @@
         "t": 0.38,
         "orbit": [
           16,
-          72,
-          0.7
+          70,
+          1.14
         ],
         "target": [
-          -0.06,
-          -0.08,
+          0.05,
+          0.1,
           0.0
         ]
       },
@@ -192,26 +192,26 @@
       {
         "t": 0.72,
         "orbit": [
-          -28,
-          68,
-          0.44
+          18,
+          60,
+          0.54
         ],
         "target": [
-          -0.06,
-          0.09,
+          -0.09,
+          0.04,
           0.0
         ]
       },
       {
         "t": 0.86,
         "orbit": [
-          -28,
-          68,
-          0.42
+          18,
+          60,
+          0.52
         ],
         "target": [
-          -0.06,
-          0.09,
+          -0.09,
+          0.04,
           0.0
         ]
       },
@@ -274,11 +274,11 @@
         "orbit": [
           14,
           70,
-          1.08
+          1.38
         ],
         "target": [
-          0.06,
-          -0.04,
+          -0.2,
+          0.08,
           0.0
         ]
       },
@@ -287,11 +287,11 @@
         "orbit": [
           14,
           70,
-          1.04
+          1.32
         ],
         "target": [
-          0.06,
-          -0.04,
+          -0.2,
+          0.08,
           0.0
         ]
       },
@@ -324,26 +324,26 @@
       {
         "t": 0.72,
         "orbit": [
-          -32,
-          66,
-          0.68
+          16,
+          62,
+          0.92
         ],
         "target": [
-          -0.02,
-          0.1,
+          -0.08,
+          0.04,
           0.0
         ]
       },
       {
         "t": 0.86,
         "orbit": [
-          -32,
-          66,
-          0.66
+          16,
+          62,
+          0.88
         ],
         "target": [
-          -0.02,
-          0.1,
+          -0.08,
+          0.04,
           0.0
         ]
       },
@@ -405,12 +405,12 @@
         "t": 0.16,
         "orbit": [
           16,
-          72,
-          0.72
+          70,
+          1.18
         ],
         "target": [
-          -0.06,
-          -0.08,
+          0.05,
+          0.1,
           0.0
         ]
       },
@@ -418,12 +418,12 @@
         "t": 0.38,
         "orbit": [
           16,
-          72,
-          0.7
+          70,
+          1.14
         ],
         "target": [
-          -0.06,
-          -0.08,
+          0.05,
+          0.1,
           0.0
         ]
       },
@@ -456,26 +456,26 @@
       {
         "t": 0.72,
         "orbit": [
-          -28,
-          68,
-          0.44
+          18,
+          60,
+          0.54
         ],
         "target": [
-          -0.06,
-          0.09,
+          -0.09,
+          0.04,
           0.0
         ]
       },
       {
         "t": 0.86,
         "orbit": [
-          -28,
-          68,
-          0.42
+          18,
+          60,
+          0.52
         ],
         "target": [
-          -0.06,
-          0.09,
+          -0.09,
+          0.04,
           0.0
         ]
       },
@@ -561,10 +561,10 @@
   },
   "scene": {
     "path": "models/hero_scroll/hero_scene.glb",
-    "bytes": 19231436,
-    "sha256": "ffa09ad2cc22d2824508ee96aa163e8a80a50f18fd7258f358bea69793cf492d"
+    "bytes": 19235524,
+    "sha256": "307920e3dbf97ef8a6319da2c4aac2bef0212f49a5ba8aee4c55f6f3e34837d9"
   },
-  "finger_motion": "stronger source hero_scroll hand clip is remapped in full across the hand hold so mid-hold is mid-wiggle; first and last of the source stay the locked display pose",
+  "finger_motion": "stronger source hero_scroll hand clip is remapped in full across the hand hold so mid-hold is mid-wiggle; first and last of the source stay the locked display pose. During that hold, hand_root turns -90 deg about Y so the wrist sits down and the fingers point up.",
   "arm_motion": "modest source motion during the arm beat, held through the last-joint close-up, then returned to rest for the close lineup. No standalone motor in this scene.",
   "joint_note": "last-joint target is left_arm5_link plus left_flange_link at the held arm pose. Final joint stills wait on a covered arm_anim if the carrier is still open."
 }
