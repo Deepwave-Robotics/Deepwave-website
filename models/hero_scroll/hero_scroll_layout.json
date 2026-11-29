@@ -192,27 +192,27 @@
       {
         "t": 0.72,
         "orbit": [
-          18,
-          60,
-          0.54
+          6,
+          104,
+          0.58
         ],
         "target": [
-          -0.09,
+          0.12,
           0.04,
-          0.0
+          0.22
         ]
       },
       {
         "t": 0.86,
         "orbit": [
-          18,
-          60,
-          0.52
+          6,
+          104,
+          0.56
         ],
         "target": [
-          -0.09,
+          0.12,
           0.04,
-          0.0
+          0.22
         ]
       },
       {
@@ -324,27 +324,27 @@
       {
         "t": 0.72,
         "orbit": [
-          16,
-          62,
-          0.92
+          6,
+          104,
+          0.98
         ],
         "target": [
-          -0.08,
+          -0.02,
           0.04,
-          0.0
+          0.18
         ]
       },
       {
         "t": 0.86,
         "orbit": [
-          16,
-          62,
-          0.88
+          6,
+          104,
+          0.92
         ],
         "target": [
-          -0.08,
+          -0.02,
           0.04,
-          0.0
+          0.18
         ]
       },
       {
@@ -456,27 +456,27 @@
       {
         "t": 0.72,
         "orbit": [
-          18,
-          60,
-          0.54
+          6,
+          104,
+          0.58
         ],
         "target": [
-          -0.09,
+          0.12,
           0.04,
-          0.0
+          0.22
         ]
       },
       {
         "t": 0.86,
         "orbit": [
-          18,
-          60,
-          0.52
+          6,
+          104,
+          0.56
         ],
         "target": [
-          -0.09,
+          0.12,
           0.04,
-          0.0
+          0.22
         ]
       },
       {
@@ -549,9 +549,9 @@
   },
   "sources": {
     "arm_anim": {
-      "path": "/workspace/deepwave-site-draft/models/hero_scroll/arm_anim.glb",
-      "sha256": "c09942bd4605bd23ff4d6a28ef897b9514588747bbe25c3433f6c50e9a5b1156",
-      "bytes": 5583988
+      "path": "models/hero_scroll/arm_anim.glb",
+      "sha256": "ba6390320b06b22a0d7e813fc0c80ebac3a845449a98edc0b4e8f8090d79cc1c",
+      "bytes": 5605728
     },
     "hand_anim": {
       "path": "/workspace/deepwave-site-draft/models/hero_scroll/hand_anim.glb",
@@ -561,10 +561,10 @@
   },
   "scene": {
     "path": "models/hero_scroll/hero_scene.glb",
-    "bytes": 19235524,
-    "sha256": "307920e3dbf97ef8a6319da2c4aac2bef0212f49a5ba8aee4c55f6f3e34837d9"
+    "bytes": 19239620,
+    "sha256": "9c3c2bced5088738a4a28099bccc55ba528c9d5843e9bb7adf148dfe11757b2b"
   },
   "finger_motion": "stronger source hero_scroll hand clip is remapped in full across the hand hold so mid-hold is mid-wiggle; first and last of the source stay the locked display pose. During that hold, hand_root turns -90 deg about Y so the wrist sits down and the fingers point up.",
-  "arm_motion": "modest source motion during the arm beat, held through the last-joint close-up, then returned to rest for the close lineup. No standalone motor in this scene.",
-  "joint_note": "last-joint target is left_arm5_link plus left_flange_link at the held arm pose. Final joint stills wait on a covered arm_anim if the carrier is still open."
+  "arm_motion": "arm_anim ba639032 is copied 1:1 onto the 16 s scroll: rest through 0.48, ease to the bigger fold by 0.66, hold that fold through 0.90, return to rest by 1.00. left_flange_link spins one turn from 0.72 to 0.92; the housing does not. No standalone motor in this scene.",
+  "joint_note": "last-joint target is left_arm5_link plus left_flange_link at the held bigger fold. The output plate (cup and clean rim) turns; the housing stays still."
 }
