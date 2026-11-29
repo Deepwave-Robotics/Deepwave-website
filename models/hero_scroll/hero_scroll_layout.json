@@ -555,16 +555,16 @@
     },
     "hand_anim": {
       "path": "/workspace/deepwave-site-draft/models/hero_scroll/hand_anim.glb",
-      "sha256": "9f1c39f1a7bd80b30394be3157aa7e19e162713c5d9d8da64a5f9b049ed824d8",
+      "sha256": "384a3ac475389e77baeb73e0e369c3670f458eedee9080b2a9c5aba48114c1af",
       "bytes": 13530616
     }
   },
   "scene": {
     "path": "models/hero_scroll/hero_scene.glb",
     "bytes": 19231436,
-    "sha256": "2bdc3d3b9eab9e26749eb7c5c3684efce1695011684e2ea315adc4674a48b62a"
+    "sha256": "ffa09ad2cc22d2824508ee96aa163e8a80a50f18fd7258f358bea69793cf492d"
   },
-  "finger_motion": "source hero_scroll hand clip is remapped in full across the hand beat so mid-hold is mid-wiggle; first and last of the source stay the rest pose",
+  "finger_motion": "stronger source hero_scroll hand clip is remapped in full across the hand hold so mid-hold is mid-wiggle; first and last of the source stay the locked display pose",
   "arm_motion": "modest source motion during the arm beat, held through the last-joint close-up, then returned to rest for the close lineup. No standalone motor in this scene.",
   "joint_note": "last-joint target is left_arm5_link plus left_flange_link at the held arm pose. Final joint stills wait on a covered arm_anim if the carrier is still open."
 }
