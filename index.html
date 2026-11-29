@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Underwater Robotic Hands, Arms, and Motors | Deepwave Robotics</title>
+  <meta name="description" content="Deepwave Robotics designs underwater robotic hands, manipulator arms, and actuators for ROV operators and system integrators. Explore current CAD and talk with us about integration.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/hero-scroll.css">
+  <script type="module" src="js/model-viewer.min.js"></script>
+</head>
+<body class="scroll-hero-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <img src="img/logo-white.png" width="38" height="38" alt="">
+        <span class="brand-name">Deepwave Robotics</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+        <li><a href="hand.html">Hand</a></li>
+        <li><a href="arm.html">Arm</a></li>
+        <li><a href="motor.html">Motor</a></li>
+        <li><a href="integration.html">Integration</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="scroll-hero" id="scroll-hero">
+      <div class="scroll-hero-pin" id="scroll-hero-pin">
+        <div class="scroll-hero-stage">
+          <p class="scroll-hero-status">Loading the model</p>
+          <model-viewer id="hero-scroll-viewer"
+            src="models/hero_scroll/hero_scene.glb"
+            alt="Animated 3D sequence of Deepwave’s underwater robotic hand and arm. Scrolling zooms to the hand, the arm, and the arm’s last joint, then returns to a closer lineup."
+            orientation="-90deg 0deg 0deg"
+            animation-name="hero_scroll"
+            touch-action="pan-y"
+            interaction-prompt="none"
+            interpolation-decay="0"
+            shadow-intensity="0.45"
+            shadow-softness="0.85"
+            exposure="1.08"
+            field-of-view="36deg"
+            min-field-of-view="36deg"
+            max-field-of-view="36deg"
+            environment-image="neutral"
+            camera-orbit="18deg 66deg 1.55m"
+            camera-target="0.00m 0.17m 0.00m"
+            min-camera-orbit="-180deg 5deg 0.12m"
+            max-camera-orbit="180deg 95deg 8m"
+            disable-zoom
+            disable-pan
+            disable-tap>
+          </model-viewer>
+        </div>
+        <div class="scroll-hero-copy is-on" data-beat="intro">
+          <p class="eyebrow">For ROV operators and system integrators</p>
+          <h1>Underwater robotic hands, arms, and motors.</h1>
+          <p class="lede">Deepwave Robotics builds robotic hands, manipulator arms, and actuators for teams that already operate ROVs — not a complete vehicle.</p>
+          <p class="scroll-hero-hint">Scroll to look at the hand, the arm, and the last joint</p>
+        </div>
+        <div class="scroll-beat" data-beat="hand" aria-hidden="true">
+          <p class="eyebrow">Product</p>
+          <h2>Underwater robotic hand</h2>
+          <p class="lede">A dexterous hand shown from current CAD, still in development. Intended for ROV operators and system-integrator teams that need a hand, not a new vehicle.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="hand.html">Inspect the hand</a>
+          </div>
+        </div>
+        <div class="scroll-beat" data-beat="arm" aria-hidden="true">
+          <p class="eyebrow">Product</p>
+          <h2>Underwater robotic arm</h2>
+          <p class="lede">A compact manipulator arm for intervention work on existing platforms. The model is the assembled product CAD in a natural display pose.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="arm.html">Inspect the arm</a>
+          </div>
+        </div>
+        <div class="scroll-beat" data-beat="joint" aria-hidden="true">
+          <p class="eyebrow">Product</p>
+          <h2>Actuator</h2>
+          <p class="lede">The last joint of the arm is an actuator from current CAD. Form and packaging are shown here for review. Specifications are shared on request.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="motor.html">Inspect the motor</a>
+          </div>
+        </div>
+        <div class="scroll-beat" data-beat="close" aria-hidden="true" id="contact">
+          <p class="eyebrow">Who it is for</p>
+          <h2>ROV operators and system integrators.</h2>
+          <p class="lede">If you already run a vehicle, or integrate around one, we design the hand, arm, or actuator around that program — not a replacement hull. Specifications and interface notes are shared on request.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="contact.html">Get a quote</a>
+            <a class="scroll-hero-quiet" href="integration.html">How integration works</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Deepwave Robotics</strong>
+        <small>Underwater robotic hands, arms, and actuators for ROV operators and system integrators.</small>
+        <small>Draft preview. The still landing remains at index-still.html.</small>
+        <small>Hand CAD includes geometry from ORCA Hand by ORCA Dexterity, Inc. — CC BY 4.0.</small>
+      </div>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="hand.html">Hand</a>
+        <a href="arm.html">Arm</a>
+        <a href="motor.html">Motor</a>
+        <a href="integration.html">Integration</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+  <script src="js/hero-scroll.js" defer></script>
+</body>
+</html>
