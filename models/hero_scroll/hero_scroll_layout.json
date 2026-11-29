@@ -554,17 +554,16 @@
       "bytes": 5605728
     },
     "hand_anim": {
-      "path": "/workspace/deepwave-site-draft/models/hero_scroll/hand_anim.glb",
-      "sha256": "384a3ac475389e77baeb73e0e369c3670f458eedee9080b2a9c5aba48114c1af",
+      "sha256": "d291ff52e6570962ed5a878e573fb71601a3e18029c7eceb957a087bde993aba",
       "bytes": 13530616
     }
   },
   "scene": {
     "path": "models/hero_scroll/hero_scene.glb",
-    "bytes": 19239620,
-    "sha256": "9c3c2bced5088738a4a28099bccc55ba528c9d5843e9bb7adf148dfe11757b2b"
+    "bytes": 19266640,
+    "sha256": "ef7cb566a00f48dd73f60939c16983df9b81162f3766ffbfc315c8a9462ee8f0"
   },
-  "finger_motion": "stronger source hero_scroll hand clip is remapped in full across the hand hold so mid-hold is mid-wiggle; first and last of the source stay the locked display pose. During that hold, hand_root turns -90 deg about Y so the wrist sits down and the fingers point up.",
+  "finger_motion": "open-thumb hand clip d291ff52 is copied 1:1 onto the 17 hand joint channels: 90 LINEAR keys from 0 to 5 s, then that display pose holds. The thumb stays uncurled. During the hand hold, hand_root still turns -90 deg about Y so the wrist sits down and the fingers point up.",
   "arm_motion": "arm_anim ba639032 is copied 1:1 onto the 16 s scroll: rest through 0.48, ease to the bigger fold by 0.66, hold that fold through 0.90, return to rest by 1.00. left_flange_link spins one turn from 0.72 to 0.92; the housing does not. No standalone motor in this scene.",
   "joint_note": "last-joint target is left_arm5_link plus left_flange_link at the held bigger fold. The output plate (cup and clean rim) turns; the housing stays still."
 }
