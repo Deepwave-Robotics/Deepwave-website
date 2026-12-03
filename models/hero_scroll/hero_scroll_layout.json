@@ -142,24 +142,24 @@
         "orbit": [
           16,
           70,
-          0.82
+          0.64
         ],
         "target": [
-          0.05,
-          0.1,
+          0,
+          -0.04,
           0
         ]
       },
       {
         "t": 0.38,
         "orbit": [
-          16,
-          70,
-          0.76
+          14,
+          72,
+          0.6208
         ],
         "target": [
-          0.05,
-          0.1,
+          0,
+          -0.04,
           0
         ]
       },
@@ -273,12 +273,12 @@
         "t": 0.16,
         "orbit": [
           16,
-          68,
-          0.62
+          60,
+          0.72
         ],
         "target": [
-          -0.01,
-          0.15,
+          -0.08,
+          -0.18,
           0
         ]
       },
@@ -286,12 +286,12 @@
         "t": 0.38,
         "orbit": [
           16,
-          68,
-          0.56
+          60,
+          0.6984
         ],
         "target": [
-          -0.01,
-          0.15,
+          -0.08,
+          -0.18,
           0
         ]
       },
@@ -406,24 +406,24 @@
         "orbit": [
           16,
           70,
-          0.82
+          0.64
         ],
         "target": [
-          0.05,
-          0.1,
+          0,
+          -0.04,
           0
         ]
       },
       {
         "t": 0.38,
         "orbit": [
-          16,
-          70,
-          0.76
+          14,
+          72,
+          0.6208
         ],
         "target": [
-          0.05,
-          0.1,
+          0,
+          -0.04,
           0
         ]
       },
@@ -550,20 +550,20 @@
   "sources": {
     "arm_anim": {
       "path": "models/hero_scroll/arm_anim.glb",
-      "sha256": "ba6390320b06b22a0d7e813fc0c80ebac3a845449a98edc0b4e8f8090d79cc1c",
-      "bytes": 5605728
+      "sha256": "90682c215ae5cb3cf57cdf497cb171885cad2cc4e09bc190fbfcf48c63a6dc08",
+      "bytes": 5648984
     },
     "hand_anim": {
-      "sha256": "d291ff52e6570962ed5a878e573fb71601a3e18029c7eceb957a087bde993aba",
+      "sha256": "ec6064678792cae232c7f40b63da5b3c3091c8acaa7ba093225d0695f9977de0",
       "bytes": 13530616
     }
   },
   "scene": {
     "path": "models/hero_scroll/hero_scene.glb",
-    "bytes": 19266640,
-    "sha256": "ef7cb566a00f48dd73f60939c16983df9b81162f3766ffbfc315c8a9462ee8f0"
+    "bytes": 19301620,
+    "sha256": "e6e462d8d323f99a03371616345b66325fc7864ed6cb6634cae68102a8798272"
   },
-  "finger_motion": "open-thumb hand clip d291ff52 is copied 1:1 onto the 17 hand joint channels: 90 LINEAR keys from 0 to 5 s, then that display pose holds. The thumb stays uncurled. During the hand hold, hand_root still turns -90 deg about Y so the wrist sits down and the fingers point up.",
-  "arm_motion": "arm_anim ba639032 is copied 1:1 onto the 16 s scroll: rest through 0.48, ease to the bigger fold by 0.66, hold that fold through 0.90, return to rest by 1.00. left_flange_link spins one turn from 0.72 to 0.92; the housing does not. No standalone motor in this scene.",
+  "finger_motion": "hand_anim ec606467 is a 5.0 s, 90-frame loopable clip: palm-up, laid flat on the agreed diagonal, forearm and flange toward the top-right, fingers toward the lower-left, with a close-then-open finger motion.",
+  "arm_motion": "arm_anim 90682c21 plays on the 16 s scroll. The new swing starts straighter, then moves toward the left-side text in 0.48-0.66. By t=0.72 the last-joint pose matches the previous signed-off held bigger fold and holds through 0.90. left_flange_link spins one turn from 0.72 to 0.92 while the housing stays still. The arm returns to rest by 1.00. No standalone motor in this scene.",
   "joint_note": "last-joint target is left_arm5_link plus left_flange_link at the held bigger fold. The output plate (cup and clean rim) turns; the housing stays still."
 }
