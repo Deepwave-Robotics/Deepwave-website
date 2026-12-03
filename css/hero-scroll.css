@@ -185,7 +185,7 @@ body.scroll-hero-page .site-header {
     flex-direction: column;
     justify-content: center;
     padding: 0.85rem 0.55rem 0.85rem max(1.55rem, env(safe-area-inset-left, 0px));
-    background: linear-gradient(90deg, rgba(244, 246, 246, 0.98) 0%, rgba(244, 246, 246, 0.94) 70%, rgba(244, 246, 246, 0.35) 90%, rgba(244, 246, 246, 0) 100%);
+    background: linear-gradient(90deg, rgba(244, 246, 246, 0.97) 0%, rgba(244, 246, 246, 0.9) 36%, rgba(244, 246, 246, 0) 54%);
     overflow: auto;
   }
 
