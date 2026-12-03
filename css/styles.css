@@ -691,8 +691,8 @@ model-viewer {
 
   .viewer-stage,
   .viewer-stage.viewer-tall {
-    min-height: 26.25rem;
-    height: 26.25rem;
+    min-height: 62dvh;
+    height: 68dvh;
   }
 
   .nav-toggle {
