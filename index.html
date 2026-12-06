@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/hero-scroll.css">
+  <link rel="stylesheet" href="css/hero-elements.css">
   <script type="module" src="js/model-viewer.min.js"></script>
 </head>
 <body class="scroll-hero-page">
@@ -36,27 +36,56 @@
   <main id="main">
     <section class="scroll-hero" id="scroll-hero">
       <div class="scroll-hero-pin" id="scroll-hero-pin">
-        <div class="scroll-hero-stage">
-          <p class="scroll-hero-status">Loading the model</p>
-          <model-viewer id="hero-scroll-viewer"
-            src="models/hero_scroll/hero_scene.glb?v=85c7490"
-            alt="Animated 3D sequence of Deepwave’s underwater robotic hand and arm. Scrolling zooms to the hand, the arm, and the arm’s last joint, then returns to a closer lineup."
+        <div class="scroll-hero-stage" id="scroll-hero-stage">
+          <p class="scroll-hero-status" id="hero-status">Loading the models</p>
+          <model-viewer id="hero-hand"
+            class="hero-el"
+            src="models/hand.glb"
+            poster="img/poster-hand.png"
+            alt="Deepwave underwater robotic hand"
             orientation="-90deg 0deg 0deg"
-            animation-name="hero_scroll"
             touch-action="pan-y"
             interaction-prompt="none"
             interpolation-decay="0"
-            shadow-intensity="0.45"
-            shadow-softness="0.85"
+            shadow-intensity="0.22"
+            shadow-softness="1"
             exposure="1.08"
-            field-of-view="36deg"
-            min-field-of-view="36deg"
-            max-field-of-view="36deg"
+            field-of-view="28deg"
+            min-field-of-view="18deg"
+            max-field-of-view="45deg"
             environment-image="neutral"
-            camera-orbit="18deg 66deg 1.55m"
-            camera-target="0.00m 0.17m 0.00m"
-            min-camera-orbit="-180deg 5deg 0.12m"
-            max-camera-orbit="180deg 120deg 8m"
+            camera-orbit="28deg 70deg 0.72m"
+            camera-target="0.02m -0.02m 0.08m"
+            min-camera-orbit="-180deg 5deg 0.08m"
+            max-camera-orbit="180deg 120deg 4m"
+            reveal="auto"
+            loading="eager"
+            disable-zoom
+            disable-pan
+            disable-tap>
+          </model-viewer>
+          <model-viewer id="hero-arm"
+            class="hero-el"
+            src="models/hero_scroll/arm_covered_hero.glb"
+            poster="img/poster-arm.png"
+            alt="Deepwave underwater robotic arm"
+            orientation="-90deg 0deg 0deg"
+            touch-action="pan-y"
+            interaction-prompt="none"
+            interpolation-decay="0"
+            shadow-intensity="0.22"
+            shadow-softness="1"
+            exposure="1.08"
+            field-of-view="32deg"
+            min-field-of-view="18deg"
+            max-field-of-view="48deg"
+            environment-image="neutral"
+            camera-orbit="22deg 70deg 0.95m"
+            camera-target="0m 0.02m 0m"
+            min-camera-orbit="-180deg 5deg 0.08m"
+            max-camera-orbit="180deg 120deg 4m"
+            reveal="auto"
+            loading="eager"
             disable-zoom
             disable-pan
             disable-tap>
@@ -138,6 +167,6 @@
     </div>
   </footer>
   <script src="js/main.js" defer></script>
-  <script src="js/hero-scroll.js" defer></script>
+  <script src="js/hero-elements.js" defer></script>
 </body>
 </html>
