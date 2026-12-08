@@ -38,6 +38,72 @@
     return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
+  var HAND_BEAT0 = 0.16;
+  var HAND_BEAT1 = 0.38;
+  var HAND_DUR = 5.0;
+  var ARM_DUR = 16.0;
+  var handClipReady = false;
+  var armClipReady = false;
+
+  function smooth01(t) {
+    t = clamp(t, 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  function handTime(p) {
+    if (reduced() || p <= HAND_BEAT0 || p >= HAND_BEAT1) return 0;
+    var s = smooth01((p - HAND_BEAT0) / (HAND_BEAT1 - HAND_BEAT0));
+    return Math.min(HAND_DUR - 1e-4, s * HAND_DUR);
+  }
+
+  function armTime(p) {
+    if (reduced()) return 0;
+    var u = clamp(p, 0, 1);
+    return Math.min(ARM_DUR - 1e-4, u * ARM_DUR);
+  }
+
+
+  function forceClearTransparent(el) {
+    if (!el) return;
+    el.style.background = "transparent";
+    el.style.backgroundColor = "transparent";
+    try {
+      var scene = null;
+      var syms = Object.getOwnPropertySymbols(el);
+      for (var i = 0; i < syms.length; i++) {
+        if (syms[i].description === "scene") scene = el[syms[i]];
+      }
+      if (scene && scene.renderer && scene.renderer.setClearColor) {
+        scene.renderer.setClearColor(0x000000, 0);
+      }
+    } catch (e) {}
+  }
+
+  function armClip(el, clipName) {
+    if (!el) return;
+    try {
+      if (clipName) {
+        el.animationName = clipName;
+        el.setAttribute("animation-name", clipName);
+      }
+      if (typeof el.pause === "function") el.pause();
+      if (typeof el.currentTime === "number" || "currentTime" in el) el.currentTime = 0;
+    } catch (e) {}
+  }
+
+  function scrubClips(p) {
+    if (hand && handClipReady) {
+      try {
+        hand.currentTime = handTime(p);
+      } catch (e) {}
+    }
+    if (arm && armClipReady) {
+      try {
+        arm.currentTime = armTime(p);
+      } catch (e) {}
+    }
+  }
+
   function reduced() {
     return reduceMq.matches;
   }
@@ -257,6 +323,7 @@
 
   function apply(p) {
     applyBeats(p);
+    scrubClips(p);
     if (!layoutReady) return;
     var u = reduced() ? 0 : p;
     var st = sample(keysFor(), u);
@@ -296,37 +363,43 @@
     setTimeout(onResize, 80);
   });
 
+  function onHandLoaded() {
+    forceClearTransparent(hand);
+    armClip(hand, "hero_scroll");
+    handClipReady = true;
+    handReady = true;
+    scrubClips(reduced() ? 0 : currentP);
+    markReady();
+  }
+
+  function onArmLoaded() {
+    forceClearTransparent(arm);
+    armClip(arm, "hero_scroll");
+    armClipReady = true;
+    armReady = true;
+    scrubClips(reduced() ? 0 : currentP);
+    markReady();
+  }
+
   if (hand) {
-    hand.addEventListener("load", function () {
-      handReady = true;
-      markReady();
-    });
+    hand.addEventListener("load", onHandLoaded);
     hand.addEventListener("error", function () {
       if (status) {
         status.classList.remove("is-ready");
-        status.textContent = "Hand model did not load (models/hand.glb)";
+        status.textContent = "Hand model did not load (models/hero_scroll/hand_anim.glb)";
       }
     });
-    if (hand.loaded) {
-      handReady = true;
-      markReady();
-    }
+    if (hand.loaded) onHandLoaded();
   }
   if (arm) {
-    arm.addEventListener("load", function () {
-      armReady = true;
-      markReady();
-    });
+    arm.addEventListener("load", onArmLoaded);
     arm.addEventListener("error", function () {
       if (status) {
         status.classList.remove("is-ready");
-        status.textContent = "Arm model did not load (models/arm.glb)";
+        status.textContent = "Arm model did not load (models/hero_scroll/arm_covered_hero_anim.glb)";
       }
     });
-    if (arm.loaded) {
-      armReady = true;
-      markReady();
-    }
+    if (arm.loaded) onArmLoaded();
   }
 
   fetch("layout.json", { cache: "no-store" })
@@ -372,13 +445,17 @@
     return {
       progress: currentP,
       mode: mode(),
+      handTime: handTime(currentP),
+      armTime: armTime(currentP),
       hand: {
         orbit: hand && hand.cameraOrbit,
         target: hand && hand.cameraTarget,
         ori: hand && hand.orientation,
         box: hand && [hand.style.left, hand.style.top, hand.style.width, hand.style.height],
         op: hand && hand.style.opacity,
-        transform: hand && hand.style.transform
+        transform: hand && hand.style.transform,
+        currentTime: hand && hand.currentTime,
+        animationName: hand && hand.animationName
       },
       arm: {
         orbit: arm && arm.cameraOrbit,
@@ -386,7 +463,9 @@
         ori: arm && arm.orientation,
         box: arm && [arm.style.left, arm.style.top, arm.style.width, arm.style.height],
         op: arm && arm.style.opacity,
-        transform: arm && arm.style.transform
+        transform: arm && arm.style.transform,
+        currentTime: arm && arm.currentTime,
+        animationName: arm && arm.animationName
       }
     };
   };

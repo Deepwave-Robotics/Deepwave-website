@@ -40,6 +40,7 @@ body.scroll-hero-page .site-header {
 .scroll-hero-stage .hero-el {
   position: absolute;
   background: transparent;
+  background-color: transparent;
   pointer-events: none;
   touch-action: pan-y;
   --poster-color: transparent;
@@ -50,6 +51,7 @@ body.scroll-hero-page .site-header {
   border: 0;
   outline: none;
   box-shadow: none;
+  clip-path: inset(-80% -80% 2px -80%);
 }
 
 .scroll-hero-stage .hero-el.is-visible {
@@ -63,6 +65,8 @@ body.scroll-hero-page .site-header {
   color: var(--ink);
   pointer-events: none;
   box-sizing: border-box;
+  background: transparent;
+  background-color: transparent;
   opacity: 0;
   transform: translateY(0.6rem);
   transition: opacity 420ms ease, transform 420ms ease;
@@ -164,7 +168,7 @@ body.scroll-hero-page .site-header {
     flex-direction: column;
     justify-content: center;
     padding: 2.6rem 2.25rem 2.6rem max(7.25rem, 9.5vw, env(safe-area-inset-left, 0px));
-    background: #f4f6f6;
+    background: transparent;
   }
 }
 
@@ -186,7 +190,7 @@ body.scroll-hero-page .site-header {
     flex-direction: column;
     justify-content: center;
     padding: 0.85rem 0.55rem 0.85rem max(1.55rem, env(safe-area-inset-left, 0px));
-    background: #f4f6f6;
+    background: transparent;
     overflow: auto;
   }
 
@@ -254,7 +258,7 @@ body.scroll-hero-page .site-header {
     flex-direction: column;
     justify-content: center;
     padding: 0.75rem 1rem 0.75rem max(1.75rem, env(safe-area-inset-left, 0px));
-    background: #f4f6f6;
+    background: transparent;
     overflow: auto;
   }
 

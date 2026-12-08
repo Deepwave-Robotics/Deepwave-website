@@ -40,7 +40,8 @@
           <p class="scroll-hero-status" id="hero-status">Loading the models</p>
           <model-viewer id="hero-hand"
             class="hero-el"
-            src="models/hand.glb"
+            src="models/hero_scroll/hand_anim.glb"
+            animation-name="hero_scroll"
             poster="img/poster-hand.png"
             alt="Deepwave underwater robotic hand"
             orientation="-90deg 0deg 0deg"
@@ -57,7 +58,7 @@
             camera-orbit="28deg 70deg 0.72m"
             camera-target="0.02m -0.02m 0.08m"
             min-camera-orbit="-180deg 5deg 0.08m"
-            max-camera-orbit="180deg 120deg 4m"
+            max-camera-orbit="180deg 175deg 4m"
             reveal="auto"
             loading="eager"
             disable-zoom
@@ -66,7 +67,8 @@
           </model-viewer>
           <model-viewer id="hero-arm"
             class="hero-el"
-            src="models/hero_scroll/arm_covered_hero.glb"
+            src="models/hero_scroll/arm_covered_hero_anim.glb"
+            animation-name="hero_scroll"
             poster="img/poster-arm.png"
             alt="Deepwave underwater robotic arm"
             orientation="-90deg 0deg 0deg"
@@ -83,7 +85,7 @@
             camera-orbit="22deg 70deg 0.95m"
             camera-target="0m 0.02m 0m"
             min-camera-orbit="-180deg 5deg 0.08m"
-            max-camera-orbit="180deg 120deg 4m"
+            max-camera-orbit="180deg 175deg 4m"
             reveal="auto"
             loading="eager"
             disable-zoom
