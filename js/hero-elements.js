@@ -432,6 +432,49 @@
     });
   }
 
+  var ARM_DRIFT_X = 0.033;
+  var ARM_DRIFT_MS = 1400;
+  var armDrift = 0;
+  var armDriftFrom = 0;
+  var armDriftTo = 0;
+  var armDriftT0 = 0;
+  var armDriftDur = 0;
+
+  function armDriftFade(p) {
+    if (p >= 0.48 && p <= 0.66) return 1;
+    if (p > 0.66 && p < 0.72) return (0.72 - p) / 0.06;
+    if (p < 0.48 && p > 0.38) return (p - 0.38) / 0.1;
+    return 0;
+  }
+
+  function updateArmDrift(p) {
+    if (reduced() || mode() !== "desk") {
+      armDrift = 0;
+      armDriftDur = 0;
+      return 0;
+    }
+    var fade = armDriftFade(p);
+    var atStop = !traveling && Math.abs(p - STOP_P[2]) < 0.02;
+    if (!atStop && armDriftDur > 0) armDriftDur = 0;
+    if (atStop && armDriftDur === 0 && armDrift < ARM_DRIFT_X - 0.002) {
+      armDriftFrom = armDrift;
+      armDriftTo = ARM_DRIFT_X;
+      armDriftT0 = performance.now();
+      armDriftDur = ARM_DRIFT_MS;
+    }
+    if (armDriftDur > 0) {
+      var u = clamp((performance.now() - armDriftT0) / ARM_DRIFT_MS, 0, 1);
+      var e = 1 - Math.pow(1 - u, 3);
+      armDrift = armDriftFrom + (armDriftTo - armDriftFrom) * e;
+      if (u >= 1) armDriftDur = 0;
+    }
+    if (fade <= 0 && !atStop) {
+      armDrift = 0;
+      armDriftDur = 0;
+    }
+    return armDrift * fade;
+  }
+
   function apply(p) {
     unclipViewer(hand);
     unclipViewer(arm);
@@ -442,6 +485,7 @@
     var u = reduced() ? 0 : p;
     var st = sample(keysFor(), u);
     if (!st) return;
+    st.arm.target[0] += updateArmDrift(u);
     applyViewer(hand, st.hand);
     applyViewer(arm, st.arm);
   }
