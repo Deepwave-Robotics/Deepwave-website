@@ -36,11 +36,18 @@
   <main id="main">
     <section class="scroll-hero" id="scroll-hero">
       <div class="scroll-hero-pin" id="scroll-hero-pin">
+        <ol class="scroll-hero-dots" id="scroll-hero-dots" aria-hidden="true">
+          <li data-dot="intro" class="is-active"></li>
+          <li data-dot="hand"></li>
+          <li data-dot="arm"></li>
+          <li data-dot="joint"></li>
+          <li data-dot="close"></li>
+        </ol>
         <div class="scroll-hero-stage" id="scroll-hero-stage">
           <p class="scroll-hero-status" id="hero-status">Loading the models</p>
           <model-viewer id="hero-hand"
             class="hero-el"
-            src="models/hero_scroll/hand_anim.glb"
+            src="models/hero_scroll/hand_anim_thumb.glb"
             animation-name="hero_scroll"
             poster="img/poster-hand.png"
             alt="Deepwave underwater robotic hand"

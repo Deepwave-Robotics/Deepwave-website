@@ -51,7 +51,7 @@ body.scroll-hero-page .site-header {
   border: 0;
   outline: none;
   box-shadow: none;
-  clip-path: inset(-80% -80% 2px -80%);
+  clip-path: inset(-80%);
 }
 
 .scroll-hero-stage .hero-el.is-visible {
@@ -347,5 +347,82 @@ body.scroll-hero-page .site-header {
   .scroll-beat,
   .scroll-hero-stage .hero-el {
     transition: none;
+  }
+}
+
+.scroll-hero-dots {
+  position: absolute;
+  z-index: 4;
+  left: max(1.35rem, env(safe-area-inset-left, 0px));
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.scroll-hero-dots li {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--teal);
+  opacity: 0.92;
+  transition: background-color 220ms ease, transform 220ms ease;
+}
+
+.scroll-hero-dots li.is-active {
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(22, 88, 89, 0.35);
+  transform: scale(1.18);
+}
+
+@media (max-width: 900px) {
+  .scroll-hero-dots {
+    left: max(0.55rem, env(safe-area-inset-left, 0px));
+    gap: 0.55rem;
+  }
+
+  .scroll-hero-dots li {
+    width: 0.45rem;
+    height: 0.45rem;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .scroll-hero-dots {
+    left: max(0.65rem, env(safe-area-inset-left, 0px));
+  }
+}
+
+html {
+  scroll-snap-type: y mandatory;
+}
+
+.scroll-hero-stops {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scroll-hero-stop {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+  pointer-events: none;
+}
+
+.ref-specs {
+  scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-snap-type: none;
   }
 }

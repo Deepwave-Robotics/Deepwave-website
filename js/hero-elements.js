@@ -5,6 +5,7 @@
   var arm = document.getElementById("hero-arm");
   var status = document.getElementById("hero-status");
   var beats = document.querySelectorAll("[data-beat]");
+  var dots = document.querySelectorAll("#scroll-hero-dots [data-dot]");
   var reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
   var phoneMq = window.matchMedia("(max-width: 900px)");
   var landMq = window.matchMedia("(max-height: 520px) and (orientation: landscape)");
@@ -56,9 +57,20 @@
     return Math.min(HAND_DUR - 1e-4, s * HAND_DUR);
   }
 
+  var ARM_HOLD_P = 0.57;
+  var ARM_SECTION_END = 0.66;
+  var ACT_HOLD_P = 0.79;
+  var ACT_SECTION_END = 0.86;
+
   function armTime(p) {
     if (reduced()) return 0;
     var u = clamp(p, 0, 1);
+    if (u > ARM_HOLD_P && u <= ARM_SECTION_END) u = ARM_HOLD_P;
+    else if (u > ARM_SECTION_END && u < 0.72) {
+      u = ARM_HOLD_P + ((u - ARM_SECTION_END) / (0.72 - ARM_SECTION_END)) * (0.72 - ARM_HOLD_P);
+    }
+    if (u >= ACT_SECTION_END) u = ACT_HOLD_P;
+    else if (u > ACT_HOLD_P) u = ACT_HOLD_P;
     return Math.min(ARM_DUR - 1e-4, u * ARM_DUR);
   }
 
@@ -176,6 +188,31 @@
         ? Math.max(window.innerHeight * 11.6, 9200)
         : Math.max(window.innerHeight * 10.6, 8600);
     hero.style.height = pinH + travel + "px";
+    layoutStops();
+  }
+
+  var STOP_P = [0, 0.27, 0.6, 0.79, 1];
+  var stopsWrap = null;
+
+  function layoutStops() {
+    if (!hero || !pin) return;
+    if (!stopsWrap) {
+      stopsWrap = document.createElement("div");
+      stopsWrap.className = "scroll-hero-stops";
+      stopsWrap.setAttribute("aria-hidden", "true");
+      for (var i = 0; i < STOP_P.length; i++) {
+        var m = document.createElement("div");
+        m.className = "scroll-hero-stop";
+        m.setAttribute("data-stop", String(STOP_P[i]));
+        stopsWrap.appendChild(m);
+      }
+      hero.insertBefore(stopsWrap, hero.firstChild);
+    }
+    var travel = hero.offsetHeight - pin.offsetHeight;
+    var marks = stopsWrap.children;
+    for (var j = 0; j < marks.length; j++) {
+      marks[j].style.top = (travel * STOP_P[j]).toFixed(1) + "px";
+    }
   }
 
   function scrollProgress() {
@@ -292,6 +329,70 @@
     if (typeof el.requestUpdate === "function") el.requestUpdate("camera-orbit");
   }
 
+
+  function activeBeatName(p) {
+    var order = ["intro", "hand", "arm", "joint", "close"];
+    var best = order[0];
+    var bestOp = -1;
+    for (var i = 0; i < order.length; i++) {
+      var name = order[i];
+      var win = ctaWindows[name];
+      if (!win) continue;
+      var op = windowOpacity(p, win);
+      if (op > bestOp) {
+        bestOp = op;
+        best = name;
+      }
+    }
+    if (bestOp <= 0) {
+      if (p < 0.13) best = "intro";
+      else if (p < 0.43) best = "hand";
+      else if (p < 0.69) best = "arm";
+      else if (p < 0.88) best = "joint";
+      else best = "close";
+    }
+    return best;
+  }
+
+  function setDotIndex(idx) {
+    if (!dots || !dots.length) return;
+    var names = ["intro", "hand", "arm", "joint", "close"];
+    if (idx < 0) idx = 0;
+    if (idx > names.length - 1) idx = names.length - 1;
+    var active = names[idx];
+    for (var i = 0; i < dots.length; i++) {
+      var el = dots[i];
+      var name = el.getAttribute("data-dot");
+      if (name === active) el.classList.add("is-active");
+      else el.classList.remove("is-active");
+    }
+  }
+
+  function applyDots(p) {
+    if (!dots || !dots.length) return;
+    var active;
+    if (reduced()) active = "intro";
+    else {
+      var names = ["intro", "hand", "arm", "joint", "close"];
+      var idx = 0;
+      var bestD = Infinity;
+      for (var di = 0; di < STOP_P.length; di++) {
+        var dd = Math.abs(STOP_P[di] - p);
+        if (dd < bestD) {
+          bestD = dd;
+          idx = di;
+        }
+      }
+      active = names[idx] || activeBeatName(p);
+    }
+    for (var i = 0; i < dots.length; i++) {
+      var el = dots[i];
+      var name = el.getAttribute("data-dot");
+      if (name === active) el.classList.add("is-active");
+      else el.classList.remove("is-active");
+    }
+  }
+
   function applyBeats(p) {
     var show = reduced() ? { intro: 1 } : null;
     beats.forEach(function (el) {
@@ -323,6 +424,7 @@
 
   function apply(p) {
     applyBeats(p);
+    applyDots(p);
     scrubClips(p);
     if (!layoutReady) return;
     var u = reduced() ? 0 : p;
@@ -357,6 +459,151 @@
     apply(reduced() ? 0 : currentP);
   }
 
+  var wheelLocked = false;
+  var wheelAccum = 0;
+  var wheelQuiet = 0;
+  var wheelDir = 0;
+  var lastWheelStamp = -1e9;
+  var lastWheelMag = 0;
+  var lastWheelDir = 0;
+  var lastStepAt = -1e9;
+  var gestureStepped = false;
+
+  function scrollYForP(v) {
+    var header = document.querySelector(".site-header");
+    var headerH = header ? header.getBoundingClientRect().height : 0;
+    var travel = hero.offsetHeight - pin.offsetHeight;
+    return hero.getBoundingClientRect().top + window.scrollY - headerH + travel * v;
+  }
+
+  function releaseGesture() {
+    clearTimeout(wheelQuiet);
+    wheelQuiet = setTimeout(function () {
+      gestureStepped = false;
+      wheelAccum = 0;
+      wheelDir = 0;
+    }, 280);
+  }
+
+  function onWheel(e) {
+    if (reduced() || !hero || !pin) return;
+    if (e.ctrlKey) return;
+    var dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 16;
+    else if (e.deltaMode === 2) dy *= window.innerHeight;
+    if (!dy) return;
+    var stamp = performance.now();
+    var mag = Math.abs(dy);
+    var dirNow = dy > 0 ? 1 : -1;
+    var withinBurst = gestureStepped && stamp - lastStepAt < 700;
+    var sameDir = dirNow === lastWheelDir;
+    lastWheelStamp = stamp;
+    lastWheelMag = mag;
+    lastWheelDir = dirNow;
+    var p = scrollProgress();
+    var y = window.scrollY;
+    var hdr = document.querySelector(".site-header");
+    var headerH = hdr ? hdr.getBoundingClientRect().height : 0;
+    var lastY = scrollYForP(1) + headerH;
+    if (dy > 0 && y >= lastY - 2) {
+      e.preventDefault();
+      if (gestureStepped && withinBurst && sameDir) {
+        releaseGesture();
+        return;
+      }
+      gestureStepped = true;
+      lastStepAt = performance.now();
+      var after = document.querySelector(".ref-specs") || hero.nextElementSibling;
+      var dest = after ? after.getBoundingClientRect().top + window.scrollY - headerH : lastY + window.innerHeight;
+      window.scrollTo({ top: Math.max(0, dest), behavior: "auto" });
+      apply(scrollProgress());
+      releaseGesture();
+      return;
+    }
+    if (dy < 0 && y > lastY + 2) {
+      var reentry = document.querySelector(".ref-specs") || hero.nextElementSibling;
+      var reentryY = reentry ? reentry.getBoundingClientRect().top + window.scrollY - headerH : lastY;
+      if (y > reentryY + window.innerHeight * 0.6) return;
+      e.preventDefault();
+      if (gestureStepped && withinBurst && sameDir) {
+        releaseGesture();
+        return;
+      }
+      gestureStepped = true;
+      window.scrollTo({ top: Math.max(0, scrollYForP(1)), behavior: "auto" });
+      targetP = 1;
+      currentP = 1;
+      apply(currentP);
+      setDotIndex(STOP_P.length - 1);
+      lastStepAt = performance.now();
+      releaseGesture();
+      return;
+    }
+    if (dy < 0 && p <= 0.0005 && y <= scrollYForP(0) + 2) return;
+    e.preventDefault();
+    if (gestureStepped && withinBurst && sameDir) {
+      releaseGesture();
+      return;
+    }
+    if (wheelAccum !== 0 && (wheelAccum > 0) !== (dy > 0)) wheelAccum = 0;
+    wheelAccum += dy;
+    if (Math.abs(wheelAccum) < 24) return;
+    var dir = wheelAccum > 0 ? 1 : -1;
+    wheelAccum = 0;
+    var cur = scrollProgress();
+    var idx = 0;
+    var bestD = Infinity;
+    for (var i = 0; i < STOP_P.length; i++) {
+      var dd = Math.abs(STOP_P[i] - cur);
+      if (dd < bestD) {
+        bestD = dd;
+        idx = i;
+      }
+    }
+    var next = idx + dir;
+    if (bestD >= 0.03) {
+      if (dir > 0) {
+        next = STOP_P.length - 1;
+        for (var a = 0; a < STOP_P.length; a++) {
+          if (STOP_P[a] > cur + 0.004) {
+            next = a;
+            break;
+          }
+        }
+      } else {
+        next = 0;
+        for (var b = STOP_P.length - 1; b >= 0; b--) {
+          if (STOP_P[b] < cur - 0.004) {
+            next = b;
+            break;
+          }
+        }
+      }
+    }
+    if (next < 0) next = 0;
+    if (next > STOP_P.length - 1) {
+      gestureStepped = true;
+      var afterHero = document.querySelector(".ref-specs") || hero.nextElementSibling;
+      var outY = afterHero ? afterHero.getBoundingClientRect().top + window.scrollY - headerH : lastY + window.innerHeight;
+      window.scrollTo({ top: Math.max(0, outY), behavior: "auto" });
+      setDotIndex(STOP_P.length - 1);
+      lastStepAt = performance.now();
+      releaseGesture();
+      return;
+    }
+    wheelDir = dir;
+    gestureStepped = true;
+    window.scrollTo({ top: Math.max(0, scrollYForP(STOP_P[next])), behavior: "auto" });
+    targetP = STOP_P[next];
+    currentP = STOP_P[next];
+    apply(currentP);
+    setDotIndex(next);
+    lastStepAt = performance.now();
+    releaseGesture();
+  }
+
+  window.addEventListener("wheel", onWheel, { passive: false });
+
   layoutRunway();
   window.addEventListener("resize", onResize, { passive: true });
   window.addEventListener("orientationchange", function () {
@@ -386,7 +633,7 @@
     hand.addEventListener("error", function () {
       if (status) {
         status.classList.remove("is-ready");
-        status.textContent = "Hand model did not load (models/hero_scroll/hand_anim.glb)";
+        status.textContent = "Hand model did not load (models/hero_scroll/hand_anim_thumb.glb)";
       }
     });
     if (hand.loaded) onHandLoaded();
