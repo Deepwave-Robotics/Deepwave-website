@@ -504,7 +504,8 @@
     var startY = window.scrollY;
     var endY = Math.max(0, scrollYForP(destP));
     var start = performance.now();
-    var dur = 1100;
+    var fromArm = Math.abs(scrollProgress() - STOP_P[2]) < 0.05;
+    var dur = destIndex === 2 || fromArm ? 2200 : 1100;
     traveling = true;
     gestureStepped = true;
     lastStepAt = start;
