@@ -693,6 +693,102 @@
     setTimeout(onResize, 80);
   });
 
+  var loaderGone = false;
+  var handDrawn = false;
+  var armDrawn = false;
+  var revealWait = false;
+
+  function hideIntroLoader() {
+    if (loaderGone) return;
+    loaderGone = true;
+    var loader = document.getElementById("intro-loader");
+    if (!loader) return;
+    var logo = loader.querySelector(".intro-loader-logo");
+    var brand = document.querySelector(".site-header .brand img");
+    var header = document.querySelector(".site-header");
+    var headerH = header ? header.getBoundingClientRect().height : 72;
+    var finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      loader.classList.add("is-done");
+    }
+    if (logo) {
+      logo.style.animation = "none";
+      logo.style.transform = "translate(-50%, -50%)";
+    }
+    var from = logo ? logo.getBoundingClientRect() : null;
+    var to = brand ? brand.getBoundingClientRect() : null;
+    if (logo && from) {
+      logo.style.animation = "none";
+      logo.style.transformOrigin = "0 0";
+      logo.style.transform = "none";
+      logo.style.left = from.left + "px";
+      logo.style.top = from.top + "px";
+      logo.style.width = from.width + "px";
+      logo.style.height = from.height + "px";
+    }
+    var fullH = loader.getBoundingClientRect().height;
+    loader.classList.add("is-leaving");
+    var ms = 880;
+    var easing = "cubic-bezier(0.45, 0, 0.2, 1)";
+    var clip = loader.animate([
+      { height: fullH + "px" },
+      { height: headerH + "px" }
+    ], { duration: ms, easing: easing, fill: "forwards" });
+    if (logo && from && to && to.width > 0 && from.width > 0) {
+      var scale = to.width / from.width;
+      logo.animate([
+        { transform: "translate(0px, 0px) scale(1)" },
+        { transform: "translate(" + (to.left - from.left) + "px, " + (to.top - from.top) + "px) scale(" + scale + ")" }
+      ], { duration: ms, easing: easing, fill: "forwards" });
+    }
+    clip.onfinish = finish;
+    setTimeout(finish, ms + 700);
+  }
+
+  function viewerScene(el) {
+    if (!el) return null;
+    var syms = Object.getOwnPropertySymbols(el);
+    for (var i = 0; i < syms.length; i++) {
+      if (syms[i].description === "scene") return el[syms[i]];
+    }
+    return null;
+  }
+
+  function maybeRevealIntro() {
+    if (loaderGone || revealWait) return;
+    if (!handReady || !armReady || !layoutReady || !handDrawn || !armDrawn) return;
+    revealWait = true;
+    apply(reduced() ? 0 : currentP);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        hideIntroLoader();
+      });
+    });
+  }
+
+  function watchDrawn(el, mark) {
+    function begin() {
+      var scene = viewerScene(el);
+      var start = scene && typeof scene.renderCount === "number" ? scene.renderCount : 0;
+      var frames = 0;
+      function frame() {
+        frames += 1;
+        var now = scene && typeof scene.renderCount === "number" ? scene.renderCount : start;
+        if (now > start || frames > 8) {
+          mark();
+          maybeRevealIntro();
+          return;
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    if (el.loaded) begin();
+    else el.addEventListener("load", begin);
+  }
+
   function onHandLoaded() {
     forceClearTransparent(hand);
     armClip(hand, "hero_scroll");
@@ -700,6 +796,7 @@
     handReady = true;
     scrubClips(reduced() ? 0 : currentP);
     markReady();
+    maybeRevealIntro();
   }
 
   function onArmLoaded() {
@@ -709,6 +806,7 @@
     armReady = true;
     scrubClips(reduced() ? 0 : currentP);
     markReady();
+    maybeRevealIntro();
   }
 
   if (hand) {
@@ -718,7 +816,9 @@
         status.classList.remove("is-ready");
         status.textContent = "Hand model did not load (models/hero_scroll/hand_anim_thumb.glb)";
       }
+      hideIntroLoader();
     });
+    watchDrawn(hand, function () { handDrawn = true; });
     if (hand.loaded) onHandLoaded();
   }
   if (arm) {
@@ -728,7 +828,9 @@
         status.classList.remove("is-ready");
         status.textContent = "Arm model did not load (models/hero_scroll/arm_covered_hero_anim.glb)";
       }
+      hideIntroLoader();
     });
+    watchDrawn(arm, function () { armDrawn = true; });
     if (arm.loaded) onArmLoaded();
   }
 
@@ -740,12 +842,14 @@
     .then(function (data) {
       applyLayoutData(data);
       apply(reduced() ? 0 : currentP);
+      maybeRevealIntro();
     })
     .catch(function () {
       if (status) {
         status.classList.remove("is-ready");
         status.textContent = "Layout JSON did not load";
       }
+      hideIntroLoader();
     });
 
   if (!ticking) requestAnimationFrame(tick);
