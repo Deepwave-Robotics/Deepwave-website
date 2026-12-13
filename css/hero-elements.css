@@ -48,6 +48,7 @@ body.scroll-hero-page .site-header {
   transition: none;
   will-change: left, top, width, height, opacity, transform;
   overflow: visible;
+  contain: none;
   border: 0;
   outline: none;
   box-shadow: none;

@@ -78,8 +78,15 @@
   }
 
 
+  function unclipViewer(el) {
+    if (!el || !el.shadowRoot) return;
+    var container = el.shadowRoot.querySelector(".container");
+    if (container) container.style.overflow = "visible";
+  }
+
   function forceClearTransparent(el) {
     if (!el) return;
+    unclipViewer(el);
     el.style.background = "transparent";
     el.style.backgroundColor = "transparent";
     try {
@@ -426,6 +433,8 @@
   }
 
   function apply(p) {
+    unclipViewer(hand);
+    unclipViewer(arm);
     applyBeats(p);
     applyDots(p);
     scrubClips(p);
