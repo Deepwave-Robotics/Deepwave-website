@@ -65,11 +65,14 @@
   function armTime(p) {
     if (reduced()) return 0;
     var u = clamp(p, 0, 1);
-    if (u > ARM_HOLD_P && u <= ARM_SECTION_END) u = ARM_HOLD_P;
+    if (u <= 0.08) u = ACT_HOLD_P;
+    else if (u < 0.48) {
+      var s = (u - 0.08) / (0.48 - 0.08);
+      u = ACT_HOLD_P + (0.48 - ACT_HOLD_P) * s;
+    } else if (u > ARM_HOLD_P && u <= ARM_SECTION_END) u = ARM_HOLD_P;
     else if (u > ARM_SECTION_END && u < 0.72) {
       u = ARM_HOLD_P + ((u - ARM_SECTION_END) / (0.72 - ARM_SECTION_END)) * (0.72 - ARM_HOLD_P);
-    }
-    if (u >= ACT_SECTION_END) u = ACT_HOLD_P;
+    } else if (u >= ACT_SECTION_END) u = ACT_HOLD_P;
     else if (u > ACT_HOLD_P) u = ACT_HOLD_P;
     return Math.min(ARM_DUR - 1e-4, u * ARM_DUR);
   }
@@ -468,6 +471,8 @@
   var lastWheelDir = 0;
   var lastStepAt = -1e9;
   var gestureStepped = false;
+  var traveling = false;
+  var travelRaf = 0;
 
   function scrollYForP(v) {
     var header = document.querySelector(".site-header");
@@ -485,9 +490,39 @@
     }, 280);
   }
 
+  function animateTravel(destP, destIndex) {
+    if (travelRaf) cancelAnimationFrame(travelRaf);
+    var startY = window.scrollY;
+    var endY = Math.max(0, scrollYForP(destP));
+    var start = performance.now();
+    var dur = 1100;
+    traveling = true;
+    gestureStepped = true;
+    lastStepAt = start;
+    function frame(now) {
+      var u = Math.min(1, (now - start) / dur);
+      var e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      window.scrollTo(0, startY + (endY - startY) * e);
+      if (u < 1) {
+        travelRaf = requestAnimationFrame(frame);
+        return;
+      }
+      window.scrollTo(0, endY);
+      traveling = false;
+      gestureStepped = false;
+      travelRaf = 0;
+      setDotIndex(destIndex);
+    }
+    travelRaf = requestAnimationFrame(frame);
+  }
+
   function onWheel(e) {
     if (reduced() || !hero || !pin) return;
     if (e.ctrlKey) return;
+    if (traveling) {
+      e.preventDefault();
+      return;
+    }
     var dy = e.deltaY;
     if (e.deltaMode === 1) dy *= 16;
     else if (e.deltaMode === 2) dy *= window.innerHeight;
@@ -593,12 +628,7 @@
     }
     wheelDir = dir;
     gestureStepped = true;
-    window.scrollTo({ top: Math.max(0, scrollYForP(STOP_P[next])), behavior: "auto" });
-    targetP = STOP_P[next];
-    currentP = STOP_P[next];
-    apply(currentP);
-    setDotIndex(next);
-    lastStepAt = performance.now();
+    animateTravel(STOP_P[next], next);
     releaseGesture();
   }
 

@@ -399,7 +399,7 @@ body.scroll-hero-page .site-header {
 }
 
 html {
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: none;
 }
 
 .scroll-hero-stops {
