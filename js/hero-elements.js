@@ -432,8 +432,8 @@
     });
   }
 
-  var ARM_REACH_S = 0.07;
-  var ARM_REACH_MS = 1400;
+  var ARM_REACH_S = 0.21;
+  var ARM_REACH_MS = 2200;
   var armReach = 0;
   var armReachFrom = 0;
   var armReachTo = 0;
