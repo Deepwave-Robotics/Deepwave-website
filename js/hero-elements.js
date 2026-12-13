@@ -121,7 +121,7 @@
     }
     if (arm && armClipReady) {
       try {
-        arm.currentTime = armTime(p);
+        arm.currentTime = armTime(p) + updateArmReach(p);
       } catch (e) {}
     }
   }
@@ -432,47 +432,47 @@
     });
   }
 
-  var ARM_DRIFT_X = 0.033;
-  var ARM_DRIFT_MS = 1400;
-  var armDrift = 0;
-  var armDriftFrom = 0;
-  var armDriftTo = 0;
-  var armDriftT0 = 0;
-  var armDriftDur = 0;
+  var ARM_REACH_S = 0.07;
+  var ARM_REACH_MS = 1400;
+  var armReach = 0;
+  var armReachFrom = 0;
+  var armReachTo = 0;
+  var armReachT0 = 0;
+  var armReachDur = 0;
 
-  function armDriftFade(p) {
+  function armReachFade(p) {
     if (p >= 0.48 && p <= 0.66) return 1;
     if (p > 0.66 && p < 0.72) return (0.72 - p) / 0.06;
     if (p < 0.48 && p > 0.38) return (p - 0.38) / 0.1;
     return 0;
   }
 
-  function updateArmDrift(p) {
+  function updateArmReach(p) {
     if (reduced() || mode() !== "desk") {
-      armDrift = 0;
-      armDriftDur = 0;
+      armReach = 0;
+      armReachDur = 0;
       return 0;
     }
-    var fade = armDriftFade(p);
+    var fade = armReachFade(p);
     var atStop = !traveling && Math.abs(p - STOP_P[2]) < 0.02;
-    if (!atStop && armDriftDur > 0) armDriftDur = 0;
-    if (atStop && armDriftDur === 0 && armDrift < ARM_DRIFT_X - 0.002) {
-      armDriftFrom = armDrift;
-      armDriftTo = ARM_DRIFT_X;
-      armDriftT0 = performance.now();
-      armDriftDur = ARM_DRIFT_MS;
+    if (!atStop && armReachDur > 0) armReachDur = 0;
+    if (atStop && armReachDur === 0 && armReach < ARM_REACH_S - 0.001) {
+      armReachFrom = armReach;
+      armReachTo = ARM_REACH_S;
+      armReachT0 = performance.now();
+      armReachDur = ARM_REACH_MS;
     }
-    if (armDriftDur > 0) {
-      var u = clamp((performance.now() - armDriftT0) / ARM_DRIFT_MS, 0, 1);
+    if (armReachDur > 0) {
+      var u = clamp((performance.now() - armReachT0) / ARM_REACH_MS, 0, 1);
       var e = 1 - Math.pow(1 - u, 3);
-      armDrift = armDriftFrom + (armDriftTo - armDriftFrom) * e;
-      if (u >= 1) armDriftDur = 0;
+      armReach = armReachFrom + (armReachTo - armReachFrom) * e;
+      if (u >= 1) armReachDur = 0;
     }
     if (fade <= 0 && !atStop) {
-      armDrift = 0;
-      armDriftDur = 0;
+      armReach = 0;
+      armReachDur = 0;
     }
-    return armDrift * fade;
+    return armReach * fade;
   }
 
   function apply(p) {
@@ -485,7 +485,6 @@
     var u = reduced() ? 0 : p;
     var st = sample(keysFor(), u);
     if (!st) return;
-    st.arm.target[0] += updateArmDrift(u);
     applyViewer(hand, st.hand);
     applyViewer(arm, st.arm);
   }
