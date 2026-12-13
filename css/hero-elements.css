@@ -170,6 +170,10 @@ body.scroll-hero-page .site-header {
     padding: 2.6rem 2.25rem 2.6rem max(7.25rem, 9.5vw, env(safe-area-inset-left, 0px));
     background: transparent;
   }
+
+  .scroll-beat[data-beat="hand"] h2 {
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 900px) {
