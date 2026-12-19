@@ -1,58 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Underwater Robotic Actuator and Motor | Deepwave Robotics</title>
-  <meta name="description" content="An underwater actuator from current CAD, used in Deepwave’s manipulator arm. Inspect the model and request integration details.">
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/styles.css">
-  <script type="module" src="js/model-viewer.min.js"></script>
-</head>
-<body class="product-page">
-  <a class="skip" href="#main">Skip to content</a>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Motors | Deepwave Robotics</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/model-viewer.min.js"></script>
+</head><body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html">
-        <img src="img/logo-white.png" width="38" height="38" alt="">
-        <span class="brand-name">Deepwave Robotics</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span></button>
-      <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a class="brand" href="#"><img src="img/logo-white.png" alt=""><span>Deepwave Robotics</span></a>
+      <nav aria-label="Primary">
         <ul>
-        <li><a href="hand.html">Hand</a></li>
-        <li><a href="arm.html">Arm</a></li>
-        <li><a href="motor.html" aria-current="page">Motor</a></li>
-        <li><a href="integration.html">Integration</a></li>
-        <li><a href="contact.html">Contact</a></li>
+          <li><a href="hand.html">Hand</a></li>
+          <li><a href="arm.html">Arm</a></li>
+          <li><a href="motor.html" aria-current="page">Motor</a></li>
+          <li><a href="#">Integration</a></li>
+          <li><a href="#">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
-  <main id="main">
-    <section class="wrap page-hero">
-      <p class="eyebrow">Product</p>
-      <h1>Underwater actuator</h1>
-      <p class="figure">Depth <span>300&nbsp;m</span></p>
-    </section>
-<div class="wrap" style="padding-bottom:3.5rem">  <div class="viewer-stage viewer-tall">
-    <div class="viewer-toolbar">
+  <div class="track motors">
+    <div class="stage" id="stage">
+      <ol class="dots" id="dots" aria-hidden="true"></ol>
+    </div>
+  </div>
+  <section class="model-section" id="model">
+    <div class="model-head">
+      <p class="eyebrow">3D model</p>
+      <h2 id="model-title">Small elbow</h2>
+      <div class="tabs" role="tablist" aria-label="Motors">
+        <button type="button" role="tab" data-motor="small-elbow" aria-selected="true">Small elbow</button>
+        <button type="button" role="tab" data-motor="small-shoulder" aria-selected="false">Small shoulder</button>
+        <button type="button" role="tab" data-motor="big-elbow" aria-selected="false">Big elbow</button>
+        <button type="button" role="tab" data-motor="big-shoulder" aria-selected="false">Big shoulder</button>
+      </div>
       <p class="viewer-hint">Drag to orbit · scroll or pinch to zoom · touch supported</p>
     </div>
-    <div class="viewer-frame">
-      <p class="viewer-fallback" hidden>The 3D actuator model did not load. Expected path: models/hero_scroll/motor.glb</p>
+    <div class="viewer-stage">
       <model-viewer
-        src="models/hero_scroll/motor.glb"
+        id="viewer"
+        src="models/hero_scroll/motor_small_lid_matched.glb"
         alt="Interactive 3D model of Deepwave’s underwater actuator, current CAD, gray housing, silver flange, and black side connector."
         camera-controls
         touch-action="pan-y"
         interaction-prompt="auto"
-        shadow-intensity="0.85"
-        shadow-softness="0.75"
-        exposure="1.05"
+        shadow-intensity="0.55"
+        shadow-softness="0.9"
+        exposure="1.0"
         environment-image="neutral"
         orientation="-90deg 0deg 0deg"
         camera-orbit="-70deg 68deg 0.29m"
@@ -63,37 +57,63 @@
         rotation-per-second="9deg">
       </model-viewer>
     </div>
-  </div>
-</div>
-    <section class="band band-paper">
-      <div class="wrap split">
-        <div class="prose">
-          <div class="actions">
-            <a class="btn btn-primary" href="contact.html">Request a conversation</a>
-            <a class="btn btn-secondary" href="arm.html">See the arm</a>
-            <a class="btn btn-secondary" href="integration.html">Integration</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>Deepwave Robotics</strong>
-        <small>Underwater robotic hands, arms, and actuators for ROV operators and system integrators.</small>
-        <small>Local preview draft. Not published.</small>
-      </div>
-      <nav aria-label="Footer">
-        <a href="index.html">Home</a>
-        <a href="hand.html">Hand</a>
-        <a href="arm.html">Arm</a>
-        <a href="motor.html">Motor</a>
-        <a href="integration.html">Integration</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </footer>
-  <script src="js/main.js" defer></script>
-</body>
-</html>
+  </section>
+  <script>
+    const products = [
+      { side: "right", img: "img/small_elbow.png", title: "Small elbow", specs: [["Depth", "300 m"]] },
+      { side: "left", img: "img/small_shoulder.png", title: "Small shoulder", specs: [["Depth", "300 m"]] },
+      { side: "right", img: "img/big_elbow.png", title: "Big elbow", specs: [["Depth", "300 m"]] },
+      { side: "left", img: "img/big_shoulder.png", title: "Big shoulder", specs: [["Depth", "300 m"]] }
+    ];
+    const stage = document.getElementById("stage");
+    const dots = document.getElementById("dots");
+    products.forEach((p) => {
+      const el = document.createElement("section");
+      el.className = "product side-" + p.side;
+      el.style.opacity = "0";
+      const specs = p.specs.map(([k, v]) => "<li>" + k + " <span>" + v + "</span></li>").join("");
+      el.innerHTML = "<img class=\"photo motor\" src=\"" + p.img + "\" alt=\"" + p.title + "\"><div class=\"copy\"><p class=\"eyebrow\">Product</p><h2>" + p.title + "</h2><ul class=\"specs\">" + specs + "</ul></div>";
+      stage.appendChild(el);
+      dots.appendChild(document.createElement("li"));
+    });
+    const sections = [...stage.querySelectorAll(".product")];
+    const dotItems = [...dots.children];
+    function opacityFor(delta) {
+      const a = Math.abs(delta);
+      if (a <= 0.32) return 1;
+      if (a >= 0.48) return 0;
+      return (0.48 - a) / 0.16;
+    }
+    function update() {
+      const p = window.scrollY / window.innerHeight;
+      let best = 0, bestOp = -1;
+      sections.forEach((el, i) => {
+        const op = opacityFor(p - i);
+        el.style.opacity = op.toFixed(3);
+        el.style.visibility = op > 0 ? "visible" : "hidden";
+        if (op > bestOp) { bestOp = op; best = i; }
+      });
+      dotItems.forEach((d, i) => d.classList.toggle("on", i === best && bestOp > 0));
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+
+    const motors = {
+      "small-elbow": "Small elbow",
+      "small-shoulder": "Small shoulder",
+      "big-elbow": "Big elbow",
+      "big-shoulder": "Big shoulder"
+    };
+    const tabs = [...document.querySelectorAll(".model-section .tabs button")];
+    const modelTitle = document.getElementById("model-title");
+    const viewer = document.getElementById("viewer");
+    function select(key) {
+      if (!motors[key]) return;
+      modelTitle.textContent = motors[key];
+      viewer.setAttribute("alt", "Interactive 3D model of Deepwave's " + motors[key].toLowerCase() + " actuator");
+      tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.motor === key ? "true" : "false"));
+    }
+    tabs.forEach((t) => t.addEventListener("click", () => select(t.dataset.motor)));
+  </script>
+</body></html>
