@@ -38,11 +38,12 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .dots li.on { background: var(--teal); border-color: var(--teal); }
 .product { position: absolute; inset: var(--header) 0 0 0; }
 .photo {
-  position: absolute; top: 50%; transform: translateY(-46%);
-  height: min(64vh, 600px); width: auto; max-width: 48vw;
+  position: absolute; top: calc(var(--header) + 1.5vh); transform: none;
+  height: calc(100vh - var(--header) - 9vh); width: auto;
+  max-width: 56vw;
   object-fit: contain;
 }
-.photo.motor { height: min(68vh, 620px); max-width: 46vw; }
+.photo.motor { height: calc(100vh - var(--header) - 9vh); max-width: 54vw; }
 .side-right .photo { right: 3vw; }
 .side-left .photo { left: 5vw; }
 .copy { position: absolute; top: 50%; transform: translateY(-50%); width: min(420px, 34vw); }
@@ -58,7 +59,7 @@ h2 { margin: 0 0 18px; color: var(--teal); font-weight: 500; font-size: clamp(32
 .specs span { color: var(--gold); }
 .hero { position: relative; height: 100vh; overflow: hidden; background: var(--paper); }
 .scroll-cue {
-  position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
+  position: absolute; left: 8vw; bottom: 26px; transform: none;
   color: var(--teal-ink); text-decoration: none; font-size: 12px; font-weight: 500;
   letter-spacing: 0.16em; text-transform: uppercase; display: flex; flex-direction: column; align-items: center; gap: 8px;
 }
@@ -73,7 +74,6 @@ h2 { margin: 0 0 18px; color: var(--teal); font-weight: 500; font-size: clamp(32
 }
 .tabs button + button { border-left: 1px solid rgba(22, 88, 89, 0.35); }
 .tabs button[aria-selected="true"] { background: var(--teal); color: white; }
-.hero .tabs ~ .product .photo { transform: translateY(-40%); }
 .model-section { min-height: 100vh; padding: calc(var(--header) + 36px) 6vw 48px; background: var(--paper); }
 .model-head { display: flex; align-items: baseline; gap: 28px; flex-wrap: wrap; margin-bottom: 20px; }
 .model-head .eyebrow { margin: 0; }
@@ -85,4 +85,39 @@ h2 { margin: 0 0 18px; color: var(--teal); font-weight: 500; font-size: clamp(32
 .viewer-stage model-viewer {
   width: 100%; height: 100%; display: block; background-color: var(--paper);
   --progress-bar-color: #3cc3c4; --progress-bar-height: 2px;
+}
+
+.model-section.gallery {
+  min-height: 100vh;
+  padding: calc(var(--header) + 3vh) 4vw 3vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+.gallery-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 1.5vh 1.5vw;
+  min-height: 0;
+}
+.model-card {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.model-card h3 {
+  margin: 0 0 0.6vh;
+  color: var(--teal);
+  font-size: clamp(16px, 1.5vw, 24px);
+  font-weight: 500;
+}
+.model-card model-viewer {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  background-color: var(--paper);
+  --progress-bar-color: #3cc3c4;
+  --progress-bar-height: 2px;
 }
