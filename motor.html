@@ -19,84 +19,73 @@
       </nav>
     </div>
   </header>
-  <div class="track motors">
-    <div class="stage" id="stage">
-      <ol class="dots" id="dots" aria-hidden="true"></ol>
+  <section class="motor-row" aria-label="Motors">
+    <div class="motor-item">
+      <div class="motor-pic"><img src="img/small_elbow.png" alt="Small elbow"></div>
+      <h2>Small elbow</h2>
+      <ul class="specs"><li>Depth <span>300 m</span></li><li>Motor <span>CubeMars RI60 KV120</span></li><li>Gearbox <span>2-stage planetary, 19.04:1</span></li><li>Motor size <span>Ø60 × 23 mm</span></li><li>Module size <span>approx. 85 × 90 × 90 mm</span></li></ul>
     </div>
-  </div>
-  <section class="model-section gallery" id="model">
+    <div class="motor-item">
+      <div class="motor-pic"><img src="img/small_shoulder.png" alt="Small shoulder"></div>
+      <h2>Small shoulder</h2>
+      <ul class="specs"><li>Depth <span>300 m</span></li><li>Motor <span>CubeMars RI70 KV95</span></li><li>Gearbox <span>2-stage planetary, 19.04:1</span></li><li>Motor size <span>Ø76 × 24 mm</span></li><li>Module size <span>approx. 101 × 101 × 115 mm</span></li></ul>
+    </div>
+    <div class="motor-item">
+      <div class="motor-pic"><img src="img/big_elbow.png" alt="Big elbow"></div>
+      <h2>Big elbow</h2>
+      <ul class="specs"><li>Depth <span>300 m</span></li><li>Motor <span>CubeMars RO60 KV115 Lite</span></li><li>Motor size <span>Ø73.8 × 23 mm</span></li><li>Module size <span>approx. 104 × 104 × 139 mm</span></li></ul>
+    </div>
+    <div class="motor-item">
+      <div class="motor-pic"><img src="img/big_shoulder.png" alt="Big shoulder"></div>
+      <h2>Big shoulder</h2>
+      <ul class="specs"><li>Depth <span>300 m</span></li><li>Motor <span>CubeMars RO80 KV105 Lite</span></li><li>Motor size <span>Ø92.6 × 26.4 mm</span></li><li>Module size <span>approx. 116 × 116 × 145 mm</span></li></ul>
+    </div>
+  </section>
+  <section class="model-section motor-viewer" id="model">
     <div class="model-head">
       <p class="eyebrow">3D model</p>
-      <h2>3D models</h2>
+      <h2 id="model-title">Small elbow</h2>
+      <div class="tabs" role="tablist" aria-label="Motors">
+        <button type="button" role="tab" data-motor="small-elbow" aria-selected="true">Small elbow</button>
+        <button type="button" role="tab" data-motor="small-shoulder" aria-selected="false">Small shoulder</button>
+        <button type="button" role="tab" data-motor="big-elbow" aria-selected="false">Big elbow</button>
+        <button type="button" role="tab" data-motor="big-shoulder" aria-selected="false">Big shoulder</button>
+      </div>
       <p class="viewer-hint">Drag to orbit · scroll or pinch to zoom · touch supported</p>
     </div>
-    <div class="gallery-grid">
-      <div class="model-card">
-        <h3>Underwater robotic hand</h3>
-        <model-viewer src="models/hand.glb" alt="Interactive 3D model of the underwater robotic hand" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.55" shadow-softness="0.9" exposure="1.0" environment-image="neutral" orientation="-90deg 0deg 0deg" camera-orbit="30deg 72deg 0.66m"></model-viewer>
-      </div>
-      <div class="model-card">
-        <h3>Underwater robotic arm</h3>
-        <model-viewer src="models/hero_scroll/arm_product_2019.glb" alt="Interactive 3D model of the underwater robotic arm" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.55" shadow-softness="0.9" exposure="1.0" environment-image="neutral" orientation="-90deg 0deg 0deg" camera-orbit="20deg 72deg 135%"></model-viewer>
-      </div>
-      <div class="model-card">
-        <h3>Small elbow</h3>
-        <model-viewer src="models/motors/small_elbow.glb" alt="Interactive 3D model of the small elbow" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.55" shadow-softness="0.9" exposure="1.0" environment-image="neutral"></model-viewer>
-      </div>
-      <div class="model-card">
-        <h3>Small shoulder</h3>
-        <model-viewer src="models/hero_scroll/motor_small_lid_matched.glb" alt="Interactive 3D model of the small shoulder" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.55" shadow-softness="0.9" exposure="1.0" environment-image="neutral" orientation="-90deg 0deg 0deg" camera-orbit="-70deg 68deg 0.29m" camera-target="-0.018m -0.012m 0m"></model-viewer>
-      </div>
-      <div class="model-card">
-        <h3>Big elbow</h3>
-        <model-viewer src="models/motors/big_elbow.glb" alt="Interactive 3D model of the big elbow" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.55" shadow-softness="0.9" exposure="1.0" environment-image="neutral"></model-viewer>
-      </div>
-      <div class="model-card">
-        <h3>Big shoulder</h3>
-        <model-viewer src="models/motors/big_shoulder.glb" alt="Interactive 3D model of the big shoulder" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.55" shadow-softness="0.9" exposure="1.0" environment-image="neutral"></model-viewer>
-      </div>
+    <div class="viewer-stage">
+      <model-viewer id="viewer" src="models/motors/small_elbow.glb" alt="Interactive 3D model of the small elbow" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.55" shadow-softness="0.9" exposure="1.0" environment-image="neutral" orientation="90deg -60deg 0deg" camera-orbit="-120deg 70deg 72%"></model-viewer>
     </div>
   </section>
   <script>
-    const products = [
-      { side: "right", img: "img/small_elbow.png", title: "Small elbow", specs: [["Depth", "300 m"]] },
-      { side: "left", img: "img/small_shoulder.png", title: "Small shoulder", specs: [["Depth", "300 m"]] },
-      { side: "right", img: "img/big_elbow.png", title: "Big elbow", specs: [["Depth", "300 m"]] },
-      { side: "left", img: "img/big_shoulder.png", title: "Big shoulder", specs: [["Depth", "300 m"]] }
-    ];
-    const stage = document.getElementById("stage");
-    const dots = document.getElementById("dots");
-    products.forEach((p) => {
-      const el = document.createElement("section");
-      el.className = "product side-" + p.side;
-      el.style.opacity = "0";
-      const specs = p.specs.map(([k, v]) => "<li>" + k + " <span>" + v + "</span></li>").join("");
-      el.innerHTML = "<img class=\"photo motor\" src=\"" + p.img + "\" alt=\"" + p.title + "\"><div class=\"copy\"><p class=\"eyebrow\">Product</p><h2>" + p.title + "</h2><ul class=\"specs\">" + specs + "</ul></div>";
-      stage.appendChild(el);
-      dots.appendChild(document.createElement("li"));
-    });
-    const sections = [...stage.querySelectorAll(".product")];
-    const dotItems = [...dots.children];
-    function opacityFor(delta) {
-      const a = Math.abs(delta);
-      if (a <= 0.32) return 1;
-      if (a >= 0.48) return 0;
-      return (0.48 - a) / 0.16;
+    const motors = {
+      "small-elbow": { title: "Small elbow", src: "models/motors/small_elbow.glb", orientation: "90deg -60deg 0deg", orbit: "-120deg 70deg 72%" },
+      "small-shoulder": { title: "Small shoulder", src: "models/hero_scroll/motor_small_lid_matched.glb", orientation: "-90deg 0deg 0deg", orbit: "45deg 90deg 84%" },
+      "big-elbow": { title: "Big elbow", src: "models/motors/big_elbow_centered_2020.glb", orientation: "0deg -90deg 90deg", orbit: "0deg 75deg 67%" },
+      "big-shoulder": { title: "Big shoulder", src: "models/motors/big_shoulder.glb", orientation: "0deg 0deg 0deg", orbit: "270deg 80deg 70%" }
+    };
+    const tabs = [...document.querySelectorAll(".motor-viewer .tabs button")];
+    const modelTitle = document.getElementById("model-title");
+    const viewer = document.getElementById("viewer");
+    function select(key) {
+      const m = motors[key];
+      if (!m) return;
+      modelTitle.textContent = m.title;
+      viewer.setAttribute("alt", "Interactive 3D model of the " + m.title.toLowerCase());
+      viewer.setAttribute("orientation", m.orientation);
+      viewer.setAttribute("camera-orbit", m.orbit);
+      if (viewer.getAttribute("src") !== m.src) {
+        viewer.addEventListener("load", () => {
+          viewer.cameraOrbit = m.orbit;
+          viewer.jumpCameraToGoal();
+        }, { once: true });
+        viewer.setAttribute("src", m.src);
+      } else {
+        viewer.cameraOrbit = m.orbit;
+        viewer.jumpCameraToGoal();
+      }
+      tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.motor === key ? "true" : "false"));
     }
-    function update() {
-      const p = window.scrollY / window.innerHeight;
-      let best = 0, bestOp = -1;
-      sections.forEach((el, i) => {
-        const op = opacityFor(p - i);
-        el.style.opacity = op.toFixed(3);
-        el.style.visibility = op > 0 ? "visible" : "hidden";
-        if (op > bestOp) { bestOp = op; best = i; }
-      });
-      dotItems.forEach((d, i) => d.classList.toggle("on", i === best && bestOp > 0));
-    }
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    update();
-
+    tabs.forEach((t) => t.addEventListener("click", () => select(t.dataset.motor)));
   </script>
 </body></html>

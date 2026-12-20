@@ -121,3 +121,59 @@ h2 { margin: 0 0 18px; color: var(--teal); font-weight: 500; font-size: clamp(32
   --progress-bar-color: #3cc3c4;
   --progress-bar-height: 2px;
 }
+.motor-row {
+  height: 100vh;
+  padding: calc(var(--header) + 2.5vh) 2vw 2.5vh;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.6vw;
+  background: var(--paper);
+}
+.motor-item {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.motor-pic {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.motor-pic img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.motor-item h2 {
+  margin: 1.2vh 0 0.4vh;
+  font-size: clamp(20px, 1.9vw, 40px);
+}
+.motor-item .specs { font-size: clamp(14px, 1.05vw, 22px); }
+
+.motor-item .specs { line-height: 1.55; }
+.motor-item .specs li span { white-space: nowrap; }
+.model-section.motor-viewer {
+  min-height: 100vh;
+  padding: calc(var(--header) + 3vh) 2vw 3vh;
+  display: flex;
+  flex-direction: column;
+}
+.model-section.motor-viewer .viewer-stage {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 420px;
+}
+.model-section.motor-viewer .viewer-stage model-viewer {
+  position: absolute;
+  inset: 0;
+}
+.model-section.motor-viewer .tabs { margin: 0 0 0 auto; }
+.model-section.motor-viewer .viewer-hint { margin-left: 0; }
