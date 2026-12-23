@@ -20,7 +20,7 @@
   </header>
   <section class="hero">
     <div class="product side-right">
-      <img class="photo" src="img/hand_step_gloved_dec21_landing_rig_upright_2023.png" alt="Underwater robotic hand">
+      <img class="photo" src="img/hand_step_gloved_dec21_landing_skin_upright_2023.png" alt="Underwater robotic hand">
       <div class="copy"><p class="eyebrow">Product</p><h2>Underwater robotic hand</h2><ul class="specs"><li>Depth <span>300 m</span></li></ul></div>
     </div>
     <a class="scroll-cue" href="#model">3D model</a>
@@ -35,11 +35,21 @@
       <div class="model-card">
 
         <h3>Underwater robotic hand</h3>
-        <model-viewer id="product-hand" src="models/hand_step_gloved_dec21_landing_rig_2023.glb" alt="Interactive 3D model of the underwater robotic hand" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.55" shadow-softness="0.9" exposure="1.05" environment-image="neutral" orientation="0deg -90deg 0deg" camera-orbit="-90deg 75deg auto"></model-viewer>
+        <model-viewer id="product-hand" alt="Interactive 3D model of the underwater robotic hand" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="0.55" shadow-softness="0.9" exposure="1.05" environment-image="neutral" orientation="0deg -90deg 0deg" camera-orbit="-90deg 75deg auto" animation-name="hero_scroll"></model-viewer>
       </div>
     </div>
   </section>
   <section class="contact-end">
     <a class="contact-end-btn" href="contact.html">Contact</a>
   </section>
+  <script type="module">
+    await customElements.whenDefined('model-viewer');
+    customElements.get('model-viewer').meshoptDecoderLocation = 'js/meshopt_decoder.js';
+    const viewer = document.getElementById('product-hand');
+    viewer.src = 'models/hand_step_gloved_dec21_landing_skin_2023.glb';
+    viewer.addEventListener('load', () => {
+      viewer.pause();
+      viewer.currentTime = 2.5;
+    });
+  </script>
 </body></html>
