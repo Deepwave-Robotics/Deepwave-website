@@ -170,6 +170,7 @@ h2 { margin: 0 0 18px; color: var(--teal); font-weight: 500; font-size: clamp(32
   flex: 0 0 auto;
   height: 420px;
   min-height: 320px;
+  overflow: visible;
 }
 .model-section.motor-viewer .viewer-stage model-viewer {
   position: absolute;
@@ -181,6 +182,12 @@ h2 { margin: 0 0 18px; color: var(--teal); font-weight: 500; font-size: clamp(32
 .gallery-grid.single-model {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
+}
+
+.contact-end { display: flex; justify-content: center; padding: 8px 24px 72px; }
+.contact-end-btn {
+  display: inline-block; font: inherit; font-weight: 500; color: white; background: var(--teal);
+  text-decoration: none; padding: 12px 28px;
 }
 
 .info-page {
