@@ -161,15 +161,15 @@ h2 { margin: 0 0 18px; color: var(--teal); font-weight: 500; font-size: clamp(32
 .motor-item .specs { line-height: 1.55; }
 .motor-item .specs li span { white-space: nowrap; }
 .model-section.motor-viewer {
-  min-height: 100vh;
+  min-height: 0;
   padding: calc(var(--header) + 3vh) 2vw 3vh;
   display: flex;
   flex-direction: column;
 }
 .model-section.motor-viewer .viewer-stage {
-  flex: 1 1 auto;
-  height: auto;
-  min-height: 420px;
+  flex: 0 0 auto;
+  height: 420px;
+  min-height: 320px;
 }
 .model-section.motor-viewer .viewer-stage model-viewer {
   position: absolute;
