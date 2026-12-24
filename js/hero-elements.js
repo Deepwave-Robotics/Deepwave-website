@@ -8,6 +8,7 @@
   var dots = document.querySelectorAll("#scroll-hero-dots [data-dot]");
   var reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
   var phoneMq = window.matchMedia("(max-width: 900px)");
+  var narrowMq = window.matchMedia("(max-width: 600px)");
   var landMq = window.matchMedia("(max-height: 520px) and (orientation: landscape)");
   var targetP = 0;
   var currentP = 0;
@@ -24,6 +25,7 @@
   };
   var desk = [];
   var phone = [];
+  var narrow = [];
   var land = [];
 
   function clamp(v, a, b) {
@@ -132,12 +134,14 @@
 
   function mode() {
     if (landMq.matches) return "land";
+    if (narrowMq.matches) return "narrow";
     if (phoneMq.matches) return "phone";
     return "desk";
   }
 
   function keysFor() {
     var m = mode();
+    if (m === "narrow") return narrow;
     if (m === "phone") return phone;
     if (m === "land") return land;
     return desk;
@@ -180,6 +184,7 @@
     if (data.ctaWindows) ctaWindows = data.ctaWindows;
     if (data.desk) desk = data.desk;
     if (data.phone) phone = data.phone;
+    narrow = data.narrow ? data.narrow : cloneKeys(phone);
     land = data.land ? data.land : cloneKeys(desk);
     if (!data.land) {
       land.forEach(function (k) {
@@ -187,14 +192,14 @@
         k.arm.box[0] = Math.max(k.arm.box[0], 48);
       });
     }
-    layoutReady = desk.length > 0 && phone.length > 0;
+    layoutReady = desk.length > 0 && phone.length > 0 && narrow.length > 0;
   }
 
   function layoutRunway() {
     if (!hero || !pin) return;
     var pinH = pin.offsetHeight || window.innerHeight;
     var travel =
-      mode() === "phone"
+      mode() === "phone" || mode() === "narrow"
         ? Math.max(window.innerHeight * 11.6, 9200)
         : Math.max(window.innerHeight * 10.6, 8600);
     hero.style.height = pinH + travel + "px";
@@ -423,7 +428,7 @@
   }
 
   function applyQuality() {
-    var isPhone = mode() === "phone";
+    var isPhone = mode() === "phone" || mode() === "narrow";
     [hand, arm].forEach(function (v) {
       if (!v) return;
       v.shadowIntensity = isPhone ? 0.14 : 0.22;
@@ -905,6 +910,6 @@
   };
 
   window.__heroElementsLayout = function () {
-    return { desk: desk, phone: phone, land: land, ctaWindows: ctaWindows };
+    return { desk: desk, phone: phone, narrow: narrow, land: land, ctaWindows: ctaWindows };
   };
 })();
