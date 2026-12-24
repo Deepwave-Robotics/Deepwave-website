@@ -436,6 +436,15 @@ body.scroll-hero-page .site-header {
   }
 }
 
+@media (max-width: 600px) {
+  .scroll-hero-dots li.is-active {
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    opacity: 0;
+  }
+}
+
 @media (max-height: 520px) and (orientation: landscape) {
   .scroll-hero-dots {
     left: max(0.65rem, env(safe-area-inset-left, 0px));
