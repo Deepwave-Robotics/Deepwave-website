@@ -59,8 +59,6 @@
     return Math.min(HAND_DUR - 1e-4, s * HAND_DUR);
   }
 
-  var ARM_HOLD_P = 0.57;
-  var ARM_SECTION_END = 0.66;
   var ACT_HOLD_P = 0.79;
   var ACT_SECTION_END = 0.86;
 
@@ -71,9 +69,6 @@
     else if (u < 0.48) {
       var s = (u - 0.08) / (0.48 - 0.08);
       u = ACT_HOLD_P + (0.48 - ACT_HOLD_P) * s;
-    } else if (u > ARM_HOLD_P && u <= ARM_SECTION_END) u = ARM_HOLD_P;
-    else if (u > ARM_SECTION_END && u < 0.72) {
-      u = ARM_HOLD_P + ((u - ARM_SECTION_END) / (0.72 - ARM_SECTION_END)) * (0.72 - ARM_HOLD_P);
     } else if (u >= ACT_SECTION_END) u = ACT_HOLD_P;
     else if (u > ACT_HOLD_P) u = ACT_HOLD_P;
     return Math.min(ARM_DUR - 1e-4, u * ARM_DUR);
