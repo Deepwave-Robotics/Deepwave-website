@@ -475,6 +475,26 @@
     return armReach * fade;
   }
 
+  function uncropNarrowHand(state, p) {
+    if (!state || mode() !== "narrow") return;
+    if (p <= 0.12 || p >= 0.44) return;
+    if (state.op < 0.5 || state.scale < 1.15) return;
+    if (Math.abs(state.target[1] + 0.02) > 0.012) return;
+    if (Math.abs(state.target[2] - 0.06) > 0.012) return;
+    var origX = state.target[0];
+    var frac = clamp((origX + 0.03) / 0.03, 0, 1);
+    if (p < 0.16) frac *= smooth01((p - 0.12) / 0.04);
+    if (frac <= 0) return;
+    if (p >= 0.16) state.target[0] = -0.03;
+    else state.target[0] = lerp(origX, -0.03, frac);
+    if (p >= 0.16 && p <= 0.38) {
+      state.target[1] = -0.02;
+      state.target[2] = 0.06;
+    }
+    state.tx = num(state.tx, 0) + frac * (15.34 - 26);
+    state.ty = num(state.ty, 0) + frac * (-9.46 - -8);
+  }
+
   function apply(p) {
     unclipViewer(hand);
     unclipViewer(arm);
@@ -485,6 +505,7 @@
     var u = reduced() ? 0 : p;
     var st = sample(keysFor(), u);
     if (!st) return;
+    uncropNarrowHand(st.hand, u);
     applyViewer(hand, st.hand);
     applyViewer(arm, st.arm);
   }
