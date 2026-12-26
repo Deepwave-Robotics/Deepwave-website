@@ -479,6 +479,7 @@
     if (!state || mode() !== "narrow") return;
     if (p <= 0.12 || p >= 0.44) return;
     if (state.op < 0.5 || state.scale < 1.15) return;
+    if (Math.abs(state.scale - 1.22) > 0.02) return;
     if (Math.abs(state.target[1] + 0.02) > 0.012) return;
     if (Math.abs(state.target[2] - 0.06) > 0.012) return;
     var origX = state.target[0];
@@ -835,7 +836,7 @@
     hand.addEventListener("error", function () {
       if (status) {
         status.classList.remove("is-ready");
-        status.textContent = "Hand model did not load (models/hero_scroll/hand_anim_thumb.glb)";
+        status.textContent = "Hand model did not load (" + (hand.getAttribute("src") || "models/hero_scroll/hand_anim_thumb.glb") + ")";
       }
       hideIntroLoader();
     });
