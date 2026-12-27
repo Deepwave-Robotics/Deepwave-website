@@ -340,6 +340,41 @@
     if (typeof el.requestUpdate === "function") el.requestUpdate("camera-orbit");
   }
 
+  function clipArmToStage(el, state, sw, sh) {
+    if (!el || !state || !state.box || sw < 2 || sh < 2) return;
+    var left = state.box[0] / 100 * sw;
+    var top = state.box[1] / 100 * sh;
+    var w = state.box[2] / 100 * sw;
+    var h = state.box[3] / 100 * sh;
+    if (w < 2 || h < 2) return;
+    var tx = (typeof state.tx === "number" ? state.tx : 0) / 100 * w;
+    var ty = (typeof state.ty === "number" ? state.ty : 0) / 100 * h;
+    var rot = (typeof state.rot === "number" ? state.rot : 0) * Math.PI / 180;
+    var sc = typeof state.scale === "number" ? state.scale : 1;
+    if (sc < 0.05) sc = 0.05;
+    var cos = Math.cos(-rot);
+    var sin = Math.sin(-rot);
+    var corners = [[-2, -2], [sw + 2, -2], [sw + 2, sh + 2], [-2, sh + 2]];
+    var pts = [];
+    for (var i = 0; i < corners.length; i++) {
+      var x = corners[i][0] - left - tx;
+      var y = corners[i][1] - top - ty;
+      x -= w / 2;
+      y -= h / 2;
+      var xr = x * cos - y * sin;
+      var yr = x * sin + y * cos;
+      xr = xr / sc + w / 2;
+      yr = yr / sc + h / 2;
+      pts.push((xr / w * 100).toFixed(2) + "% " + (yr / h * 100).toFixed(2) + "%");
+    }
+    el.style.overflow = "visible";
+    el.style.clipPath = "polygon(" + pts.join(", ") + ")";
+    if (el.shadowRoot) {
+      var box = el.shadowRoot.querySelector(".container");
+      if (box) box.style.overflow = "visible";
+    }
+  }
+
 
   function activeBeatName(p) {
     var order = ["intro", "hand", "arm", "joint", "close"];
@@ -498,6 +533,10 @@
   }
 
   function apply(p) {
+    if (arm) {
+      arm.style.overflow = "";
+      arm.style.clipPath = "";
+    }
     unclipViewer(hand);
     unclipViewer(arm);
     applyBeats(p);
@@ -508,8 +547,122 @@
     var st = sample(keysFor(), u);
     if (!st) return;
     uncropNarrowHand(st.hand, u);
+    var stage = pin || hero;
+    var sw = (stage && stage.clientWidth) || window.innerWidth;
+    var sh = (stage && stage.clientHeight) || window.innerHeight;
+    if ((mode() === "phone" || mode() === "narrow") && (u <= 0.12 || u >= 0.88)) {
+      var phoneLayout = sample(narrow, u);
+      if (phoneLayout) {
+        st.hand = phoneLayout.hand;
+        st.arm = phoneLayout.arm;
+        if (sw >= 600 && sw <= 900) {
+          var refW = 600;
+          var mid = clamp((900 - sw) / 300, 0, 1);
+          var handW = phoneLayout.hand.box[2] * refW / sw;
+          var armW = phoneLayout.arm.box[2] * refW / sw;
+          var handXPhone = phoneLayout.hand.box[0] * refW / sw;
+          var armXPhone = phoneLayout.arm.box[0] * refW / sw;
+          var handXStart = 23.4;
+          var armXStart = 64.1;
+          st.hand.box[0] = lerp(handXStart, handXPhone, mid);
+          st.hand.box[1] = phoneLayout.hand.box[1];
+          st.hand.box[2] = handW;
+          st.hand.box[3] = phoneLayout.hand.box[3];
+          st.hand.scale = phoneLayout.hand.scale * 0.74;
+          st.hand.ty = phoneLayout.hand.ty + 0.6;
+          st.arm.box[0] = lerp(armXStart, armXPhone, mid);
+          st.arm.box[1] = phoneLayout.arm.box[1];
+          st.arm.box[2] = armW;
+          st.arm.box[3] = phoneLayout.arm.box[3];
+          st.arm.scale = phoneLayout.arm.scale * 1.38;
+          st.arm.ty = -16.4;
+        }
+      }
+    }
+    var armSection = st.arm.op >= 0.45 && u >= 0.42 && u <= 0.7;
+    var outroPose = u >= 0.88;
+    if ((armSection || outroPose) && sw >= 2 && sh >= 2) {
+      var poseLayout = sample(desk, 0.57);
+      if (poseLayout) {
+        st.arm.orbit = [-12, 62, 1.02];
+        st.arm.target = [-0.12, 0.08, 0.05];
+        st.arm.fov = 28;
+        st.arm.ori = poseLayout.arm.ori;
+        st.arm.op = 1;
+        st.arm.tx = 0;
+        st.arm.ty = 0;
+        st.arm.rot = -16;
+        var aspect = (82 / 100 * 1440) / (120 / 100 * 900);
+        var boxHpx = sh * 1.2;
+        var boxWpx = boxHpx * aspect;
+        var armLeftFrac = 0.255;
+        var armRightFrac = 0.925;
+        var margin = Math.max(22, sw * 0.038);
+        var leftPx;
+        var topPx;
+        if (outroPose && sw <= 900) {
+          boxHpx = sh * (sw <= 600 ? 0.46 : 0.58);
+          boxWpx = boxHpx * aspect;
+          leftPx = sw - margin - armRightFrac * boxWpx;
+          topPx = sh * (sw <= 600 ? 0.52 : 0.40);
+        } else {
+          var armWpx = (armRightFrac - armLeftFrac) * boxWpx;
+          if (armWpx > sw - 2 * margin) {
+            var fit = (sw - 2 * margin) / armWpx;
+            boxWpx *= fit;
+            boxHpx *= fit;
+          }
+          if (sw >= 901) {
+            if (armSection) {
+              leftPx = sw * 0.59 - boxWpx / 2;
+            } else {
+              leftPx = sw - margin - armRightFrac * boxWpx;
+              var visualLeft = leftPx + armLeftFrac * boxWpx;
+              if (visualLeft < sw * 0.52) leftPx += sw * 0.52 - visualLeft;
+            }
+          } else {
+            leftPx = (sw - margin) - armRightFrac * boxWpx;
+            if (leftPx + armLeftFrac * boxWpx < margin) {
+              leftPx = margin - armLeftFrac * boxWpx;
+            }
+          }
+          topPx = -sh * 0.12;
+          if (boxHpx < sh * 1.19) {
+            topPx = Math.min(-sh * 0.04, sh * 0.94 - boxHpx * 0.887);
+          }
+        }
+        if (!(armSection && sw <= 600) && !(outroPose && sw <= 900)) leftPx -= sw * 0.055;
+        st.arm.box = [
+          (leftPx / sw) * 100,
+          (topPx / sh) * 100,
+          (boxWpx / sw) * 100,
+          (boxHpx / sh) * 100
+        ];
+        st.arm.scale = 1.04;
+      }
+      if (arm) {
+        arm.style.overflow = "visible";
+        arm.style.clipPath = "";
+        if (typeof st.arm.fov === "number") {
+          var poseFov = st.arm.fov.toFixed(2) + "deg";
+          arm.fieldOfView = poseFov;
+          arm.minFieldOfView = poseFov;
+          arm.maxFieldOfView = poseFov;
+        }
+        if (armClipReady) {
+          try {
+            arm.currentTime = Math.min(ARM_DUR - 1e-4, 0.57 * ARM_DUR);
+          } catch (e) {}
+        }
+        if (arm.shadowRoot) {
+          var armBox = arm.shadowRoot.querySelector(".container");
+          if (armBox) armBox.style.overflow = "visible";
+        }
+      }
+    }
     applyViewer(hand, st.hand);
     applyViewer(arm, st.arm);
+    if ((armSection || outroPose) && arm) clipArmToStage(arm, st.arm, sw, sh);
   }
 
   function bothReady() {

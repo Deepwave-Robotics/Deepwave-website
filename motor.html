@@ -4,7 +4,7 @@
 <title>Motors | Deepwave Robotics</title>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="js/model-viewer.min.js"></script>
-</head><body>
+</head><body class="motor-page">
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html"><img src="img/logo-white.png" alt=""><span>Deepwave Robotics</span></a>
@@ -18,27 +18,41 @@
       </nav>
     </div>
   </header>
-  <section class="motor-row" aria-label="Motors">
-    <div class="motor-item">
-      <div class="motor-pic"><img src="img/small_elbow.png" alt="Small elbow"></div>
+  <section class="motor-overlap" aria-label="Motors">
+    <p class="motor-depth-phone">Depth <span>300 m</span></p>
+    <div class="motor-pile">
+      <img class="motor-shot motor-small-elbow" src="img/small_elbow.png" alt="Small elbow">
+      <img class="motor-shot motor-small-shoulder" src="img/small_shoulder.png" alt="Small shoulder">
+      <img class="motor-shot motor-big-elbow" src="img/big_elbow.png" alt="Big elbow">
+      <img class="motor-shot motor-big-shoulder" src="img/big_shoulder.png" alt="Big shoulder">
+    </div>
+    <div class="motor-label motor-label-small-elbow">
       <h2>Small elbow</h2>
-      <ul class="specs"><li>Depth <span>300 m</span></li><li>Motor <span>CubeMars RI60 KV120</span></li><li>Gearbox <span>2-stage planetary, 19.04:1</span></li><li>Motor size <span>Ø60 × 23 mm</span></li><li>Module size <span>approx. 85 × 90 × 90 mm</span></li></ul>
+      <p>Depth 300 m</p>
+      <p>approx. 85 × 90 × 90 mm</p>
     </div>
-    <div class="motor-item">
-      <div class="motor-pic"><img src="img/small_shoulder.png" alt="Small shoulder"></div>
+    <div class="motor-label motor-label-small-shoulder">
       <h2>Small shoulder</h2>
-      <ul class="specs"><li>Depth <span>300 m</span></li><li>Motor <span>CubeMars RI70 KV95</span></li><li>Gearbox <span>2-stage planetary, 19.04:1</span></li><li>Motor size <span>Ø76 × 24 mm</span></li><li>Module size <span>approx. 101 × 101 × 115 mm</span></li></ul>
+      <p>Depth 300 m</p>
+      <p>approx. 101 × 101 × 115 mm</p>
     </div>
-    <div class="motor-item">
-      <div class="motor-pic"><img src="img/big_elbow.png" alt="Big elbow"></div>
+    <div class="motor-label motor-label-big-elbow">
       <h2>Big elbow</h2>
-      <ul class="specs"><li>Depth <span>300 m</span></li><li>Motor <span>CubeMars RO60 KV115 Lite</span></li><li>Motor size <span>Ø73.8 × 23 mm</span></li><li>Module size <span>approx. 104 × 104 × 139 mm</span></li></ul>
+      <p>Depth 300 m</p>
+      <p>approx. 104 × 104 × 139 mm</p>
     </div>
-    <div class="motor-item">
-      <div class="motor-pic"><img src="img/big_shoulder.png" alt="Big shoulder"></div>
+    <div class="motor-label motor-label-big-shoulder">
       <h2>Big shoulder</h2>
-      <ul class="specs"><li>Depth <span>300 m</span></li><li>Motor <span>CubeMars RO80 KV105 Lite</span></li><li>Motor size <span>Ø92.6 × 26.4 mm</span></li><li>Module size <span>approx. 116 × 116 × 145 mm</span></li></ul>
+      <p>Depth 300 m</p>
+      <p>approx. 116 × 116 × 145 mm</p>
     </div>
+    <p class="motor-kicker">Four motor types</p>
+    <ul class="motor-size-list">
+      <li><span>Small elbow</span><span>approx. 85 × 90 × 90 mm</span></li>
+      <li><span>Small shoulder</span><span>approx. 101 × 101 × 115 mm</span></li>
+      <li><span>Big elbow</span><span>approx. 104 × 104 × 139 mm</span></li>
+      <li><span>Big shoulder</span><span>approx. 116 × 116 × 145 mm</span></li>
+    </ul>
   </section>
   <section class="model-section motor-viewer" id="model">
     <div class="model-head">
