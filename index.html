@@ -49,7 +49,7 @@
           <p class="scroll-hero-status" id="hero-status">Loading the models</p>
           <model-viewer id="hero-hand"
             class="hero-el"
-            src="models/hero_scroll/hand_anim_thumb.glb"
+            src="models/hero_scroll/hand_landing_latest_rim.glb"
             animation-name="hero_scroll"
             poster="img/poster-hand.png"
             alt="Deepwave underwater robotic hand"
@@ -74,11 +74,6 @@
             disable-pan
             disable-tap>
           </model-viewer>
-          <script>
-            if (window.matchMedia("(max-width: 900px)").matches) {
-              document.getElementById("hero-hand").setAttribute("src", "models/hero_scroll/hand_landing_phone_v5.glb");
-            }
-          </script>
           <model-viewer id="hero-arm"
             class="hero-el"
             src="models/hero_scroll/arm_covered_hero_anim.glb"
