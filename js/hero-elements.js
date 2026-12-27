@@ -16,6 +16,7 @@
   var armReady = false;
   var layoutReady = false;
   var ticking = false;
+  var lastMode = "";
   var ctaWindows = {
     intro: [0, 0.1],
     hand: [0.16, 0.38],
@@ -534,6 +535,12 @@
     layoutRunway();
     applyQuality();
     apply(reduced() ? 0 : currentP);
+    var nextMode = mode();
+    if (layoutReady && bothReady() && lastMode && lastMode !== nextMode && arm && typeof arm.updateFraming === "function") {
+      arm.updateFraming();
+      apply(reduced() ? 0 : currentP);
+    }
+    lastMode = nextMode;
   }
 
   var wheelLocked = false;
@@ -710,6 +717,7 @@
   window.addEventListener("wheel", onWheel, { passive: false });
 
   layoutRunway();
+  lastMode = mode();
   window.addEventListener("resize", onResize, { passive: true });
   window.addEventListener("orientationchange", function () {
     setTimeout(onResize, 80);
@@ -836,7 +844,7 @@
     hand.addEventListener("error", function () {
       if (status) {
         status.classList.remove("is-ready");
-        status.textContent = "Hand model did not load (" + (hand.getAttribute("src") || "models/hero_scroll/hand_anim_thumb.glb") + ")";
+        status.textContent = "Hand model did not load (" + (hand.getAttribute("src") || "models/hero_scroll/hand_landing_latest_rim.glb") + ")";
       }
       hideIntroLoader();
     });
